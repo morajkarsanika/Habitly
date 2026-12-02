@@ -1,16 +1,179 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Habitly</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Habitly | Habit Tracker</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-    <h1>Habitly</h1>
-    <h2>Welcome to My Habit Tracker</h2>
+    <!-- Header -->
+    <header class="header">
 
-    <p>Created by: Sanika Morajkar</p>
+        <div class="logo">
+            <span>🌱</span>
+            <h1>Habitly</h1>
+        </div>
+
+        <p class="date">Wednesday, 2 December 2026</p>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="container">
+
+
+        <!-- Summary Statistics -->
+        <section class="stats">
+
+            <article class="stat-card">
+                <div class="stat-icon">✅</div>
+                <p>Done Today</p>
+                <h2>3/5</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <p>Best Streak</p>
+                <h2>12 Days</h2>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">📊</div>
+                <p>This Week</p>
+                <h2>78%</h2>
+            </article>
+
+        </section>
+
+
+        <!-- Habit Cards -->
+        <section class="habits-section">
+
+            <div class="section-header">
+                <h2>My Habits</h2>
+                <p>Stay consistent. Build better habits.</p>
+            </div>
+
+
+            <div class="habit-grid">
+
+
+                <!-- Habit 1 -->
+                <article class="habit-card">
+
+                    <div class="habit-icon">📚</div>
+
+                    <h3>Read Books</h3>
+
+                    <p class="streak">🔥 7 Days Streak</p>
+
+                    <button class="complete-btn">
+                        Complete
+                    </button>
+
+                </article>
+
+
+                <!-- Habit 2 -->
+                <article class="habit-card">
+
+                    <div class="habit-icon">💧</div>
+
+                    <h3>Drink Water</h3>
+
+                    <p class="streak">🔥 12 Days Streak</p>
+
+                    <button class="complete-btn">
+                        Complete
+                    </button>
+
+                </article>
+
+
+                <!-- Habit 3 -->
+                <article class="habit-card">
+
+                    <div class="habit-icon">🏃</div>
+
+                    <h3>Daily Exercise</h3>
+
+                    <p class="streak">🔥 5 Days Streak</p>
+
+                    <button class="complete-btn">
+                        Complete
+                    </button>
+
+                </article>
+
+
+                <!-- Habit 4 -->
+                <article class="habit-card">
+
+                    <div class="habit-icon">🧘</div>
+
+                    <h3>Meditation</h3>
+
+                    <p class="streak">🔥 9 Days Streak</p>
+
+                    <button class="complete-btn">
+                        Complete
+                    </button>
+
+                </article>
+
+
+                <!-- Habit 5 -->
+                <article class="habit-card">
+
+                    <div class="habit-icon">💻</div>
+
+                    <h3>Learn Coding</h3>
+
+                    <p class="streak">🔥 15 Days Streak</p>
+
+                    <button class="complete-btn">
+                        Complete
+                    </button>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            Built with the CodGen Frontend Internship |
+            <a href="https://codgen.in">codgen.in</a>
+        </p>
+
+    </footer>
+
 
 </body>
 </html>
+
 
