@@ -1,1 +1,460 @@
 
+/* ==============================
+   1. CSS VARIABLES
+================================= */
+
+:root {
+
+    --navy: #0B1F3A;
+    --teal: #14B8A6;
+    --background: #F8FAFC;
+    --white: #FFFFFF;
+
+    --text: #334155;
+    --gray: #64748B;
+    --light-gray: #E2E8F0;
+
+    --spacing: 8px;
+
+    --radius: 12px;
+
+    --shadow: 0 4px 12px rgba(11, 31, 58, 0.08);
+
+}
+
+
+/* ==============================
+   2. BASIC STYLING
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+
+    font-family: 'Inter', sans-serif;
+
+    background-color: var(--background);
+
+    color: var(--text);
+
+    line-height: 1.6;
+
+}
+
+
+/* ==============================
+   3. HEADER
+================================= */
+
+.header {
+
+    background-color: var(--navy);
+
+    color: var(--white);
+
+    padding: calc(var(--spacing) * 3) 8%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: var(--spacing);
+
+}
+
+.logo span {
+
+    font-size: 28px;
+
+}
+
+.logo h1 {
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+}
+
+.date {
+
+    font-size: 14px;
+
+    color: #CBD5E1;
+
+}
+
+
+/* ==============================
+   4. MAIN CONTAINER
+================================= */
+
+.container {
+
+    width: 84%;
+
+    max-width: 1200px;
+
+    margin: 40px auto;
+
+}
+
+
+/* ==============================
+   5. SUMMARY STATISTICS
+================================= */
+
+.stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: calc(var(--spacing) * 3);
+
+    margin-bottom: 40px;
+
+}
+
+.stat-card {
+
+    background-color: var(--white);
+
+    padding: calc(var(--spacing) * 3);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    border: 1px solid var(--light-gray);
+
+    transition: transform 0.3s ease;
+
+}
+
+.stat-card:hover {
+
+    transform: translateY(-5px);
+
+}
+
+.stat-icon {
+
+    font-size: 26px;
+
+    margin-bottom: var(--spacing);
+
+}
+
+.stat-card p {
+
+    color: var(--gray);
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+}
+
+.stat-card h2 {
+
+    color: var(--navy);
+
+    font-size: 26px;
+
+    margin-top: var(--spacing);
+
+}
+
+
+/* ==============================
+   6. HABITS SECTION
+================================= */
+
+.habits-section {
+
+    margin-bottom: 40px;
+
+}
+
+.section-header {
+
+    margin-bottom: 24px;
+
+}
+
+.section-header h2 {
+
+    color: var(--navy);
+
+    font-size: 26px;
+
+    margin-bottom: var(--spacing);
+
+}
+
+.section-header p {
+
+    color: var(--gray);
+
+    font-size: 14px;
+
+}
+
+
+/* ==============================
+   7. HABIT GRID
+================================= */
+
+.habit-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 24px;
+
+}
+
+
+/* ==============================
+   8. HABIT CARDS
+================================= */
+
+.habit-card {
+
+    background-color: var(--white);
+
+    padding: 24px;
+
+    border-radius: var(--radius);
+
+    border: 1px solid var(--light-gray);
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+
+}
+
+.habit-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(11, 31, 58, 0.12);
+
+}
+
+.habit-icon {
+
+    width: 55px;
+
+    height: 55px;
+
+    background-color: #CCFBF1;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    font-size: 28px;
+
+    margin-bottom: 16px;
+
+}
+
+.habit-card h3 {
+
+    color: var(--navy);
+
+    font-size: 18px;
+
+    margin-bottom: 8px;
+
+}
+
+.streak {
+
+    color: var(--teal);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 20px;
+
+}
+
+
+/* ==============================
+   9. COMPLETE BUTTON
+================================= */
+
+.complete-btn {
+
+    width: 100%;
+
+    padding: 12px;
+
+    background-color: var(--teal);
+
+    color: var(--white);
+
+    border: none;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+
+}
+
+.complete-btn:hover {
+
+    background-color: #0F766E;
+
+}
+
+
+/* ==============================
+   10. FOOTER
+================================= */
+
+.footer {
+
+    background-color: var(--navy);
+
+    color: var(--white);
+
+    text-align: center;
+
+    padding: 20px;
+
+    font-size: 13px;
+
+}
+
+.footer a {
+
+    color: var(--teal);
+
+    text-decoration: none;
+
+}
+
+.footer a:hover {
+
+    text-decoration: underline;
+
+}
+
+
+/* ==============================
+   11. TABLET RESPONSIVENESS
+   768px
+================================= */
+
+@media screen and (max-width: 900px) {
+
+    .container {
+
+        width: 90%;
+
+    }
+
+    .habit-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+
+/* ==============================
+   12. MOBILE RESPONSIVENESS
+   360px
+================================= */
+
+@media screen and (max-width: 600px) {
+
+    .header {
+
+        padding: 16px 5%;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 8px;
+
+    }
+
+    .container {
+
+        width: 90%;
+
+        margin: 24px auto;
+
+    }
+
+    .stats {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+    .habit-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 16px;
+
+    }
+
+    .section-header h2 {
+
+        font-size: 23px;
+
+    }
+
+    .habit-card {
+
+        padding: 20px;
+
+    }
+
+    .footer {
+
+        padding: 18px 10px;
+
+    }
+
+}
+
