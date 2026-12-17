@@ -6,24 +6,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Habitly | Habit Tracker</title>
-
-    <meta name="description"
-        content="Habitly - Track your habits, build streaks and improve your daily routine.">
+    <title>Habitly | Build Better Habits</title>
 
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
     <!-- HEADER -->
-
     <header class="header">
 
         <div class="logo">
@@ -36,12 +31,9 @@
     </header>
 
 
-    <!-- MAIN CONTAINER -->
-
     <main class="container">
 
         <!-- SUMMARY CARDS -->
-
         <section class="stats">
 
             <div class="stat-card">
@@ -59,14 +51,13 @@
             <div class="stat-card">
                 <div class="stat-icon">📊</div>
                 <p>This Week</p>
-                <h2 id="weeklyProgress">0%</h2>
+                <h2 id="weeklyPercentage">0%</h2>
             </div>
 
         </section>
 
 
         <!-- DAILY MOTIVATION -->
-
         <section class="quote-card">
 
             <div class="quote-icon">💡</div>
@@ -87,51 +78,36 @@
 
 
         <!-- HABITS SECTION -->
-
         <section class="habits-section">
-
-            <!-- HEADING -->
 
             <div class="section-header">
 
-                <div>
-                    <h2>My Habits</h2>
+                <h2>My Habits</h2>
 
-                    <p>Stay consistent. Build better habits.</p>
+                <p>Stay consistent. Build better habits.</p>
 
-                    <p class="habit-count" id="habitCount">
-                        0 Habits
-                    </p>
-                </div>
+                <span class="habit-count" id="habitCount">
+                    0 Habits
+                </span>
 
             </div>
 
 
-            <!-- WEEK 3 FILTER BUTTONS -->
-
+            <!-- FILTER BUTTONS -->
             <div class="filter-section">
 
-                <button
-                    type="button"
-                    class="filter-btn active"
-                    data-filter="all"
-                    aria-pressed="true">
+                <button class="filter-btn active"
+                        data-filter="all">
                     All
                 </button>
 
-                <button
-                    type="button"
-                    class="filter-btn"
-                    data-filter="done"
-                    aria-pressed="false">
+                <button class="filter-btn"
+                        data-filter="done">
                     Done Today
                 </button>
 
-                <button
-                    type="button"
-                    class="filter-btn"
-                    data-filter="pending"
-                    aria-pressed="false">
+                <button class="filter-btn"
+                        data-filter="pending">
                     Pending
                 </button>
 
@@ -139,8 +115,7 @@
 
 
             <!-- ADD HABIT FORM -->
-
-            <form class="add-habit-form" id="habitForm">
+            <form id="habitForm" class="add-habit-form">
 
                 <input
                     type="text"
@@ -148,13 +123,10 @@
                     placeholder="Enter a new habit..."
                     maxlength="50"
                     autocomplete="off"
-                    aria-label="Enter a new habit"
                     required
                 >
 
-                <select
-                    id="habitEmoji"
-                    aria-label="Select habit emoji">
+                <select id="habitEmoji" aria-label="Choose habit emoji">
 
                     <option value="📚">📚</option>
                     <option value="🏃">🏃</option>
@@ -162,12 +134,11 @@
                     <option value="💻">💻</option>
                     <option value="💧">💧</option>
                     <option value="🚶">🚶</option>
-                    <option value="🎯">🎯</option>
                     <option value="✍️">✍️</option>
+                    <option value="🎯">🎯</option>
                     <option value="🎨">🎨</option>
                     <option value="🥗">🥗</option>
                     <option value="😴">😴</option>
-                    <option value="🎵">🎵</option>
 
                 </select>
 
@@ -179,84 +150,62 @@
 
 
             <!-- FORM MESSAGE -->
-
-            <p
-                class="form-message"
-                id="formMessage"
-                role="status"
-                aria-live="polite">
-            </p>
+            <p id="formMessage" class="form-message"
+               role="status" aria-live="polite"></p>
 
 
-            <!-- HABIT CARDS -->
-
-            <div class="habit-grid" id="habitGrid">
-
-                <!-- Cards generated through JavaScript -->
-
-            </div>
+            <!-- HABIT CARDS GENERATED BY JAVASCRIPT -->
+            <div id="habitGrid" class="habit-grid"></div>
 
 
             <!-- EMPTY STATE -->
-
-            <div class="empty-state" id="emptyState" hidden>
+            <div id="emptyState" class="empty-state" hidden>
 
                 <div class="empty-icon">🌱</div>
 
-                <h3 id="emptyTitle">No habits yet!</h3>
+                <h3>No habits found!</h3>
 
-                <p id="emptyDescription">
-                    Add your first habit and start building a better routine.
-                </p>
+                <p>Add a new habit or change your filter.</p>
 
             </div>
 
         </section>
 
 
-        <!-- WEEK 3 WEEKLY CHART -->
-
+        <!-- WEEKLY PROGRESS -->
         <section class="chart-section">
 
             <div class="chart-heading">
 
                 <div>
                     <h2>Weekly Progress</h2>
-
                     <p>Your habit completion over the last 7 days.</p>
                 </div>
 
-                <span class="chart-icon">📊</span>
+                <div class="chart-icon">📊</div>
 
             </div>
 
 
-            <!-- CHART GENERATED USING JAVASCRIPT -->
-
+            <!-- IMPORTANT: ALL 7 DAYS ARE GENERATED INSIDE THIS GRID -->
             <div
-                class="weekly-chart"
                 id="weeklyChart"
-                aria-label="Weekly habit completion chart">
-
-                <!-- Seven bars generated dynamically -->
-
-            </div>
+                class="weekly-chart"
+                role="img"
+                aria-label="Weekly habit completion chart"
+            ></div>
 
         </section>
-
 
     </main>
 
 
     <!-- FOOTER -->
-
     <footer class="footer">
 
         <p>
-            Built with ❤️ for the CodGen Frontend Internship |
-            <a href="https://codgen.in"
-                target="_blank"
-                rel="noopener noreferrer">
+            Built with ❤️ during the CodGen Frontend Internship |
+            <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">
                 codgen.in
             </a>
         </p>
@@ -264,10 +213,7 @@
     </footer>
 
 
-    <!-- JAVASCRIPT -->
-
     <script src="script.js"></script>
 
 </body>
-
 </html>
