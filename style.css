@@ -804,3 +804,99 @@ button, input, select {
         scroll-behavior: auto !important;
     }
 }
+
+/* =====================================
+   WEEK 3 - WEEKLY CHART FINAL FIX
+===================================== */
+
+.chart-section {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+}
+
+#weeklyChart {
+    display: grid !important;
+    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+    grid-auto-flow: column !important;
+    align-items: end !important;
+    width: 100% !important;
+    min-height: 210px !important;
+    gap: 10px !important;
+    padding: 15px 5px 5px !important;
+}
+
+#weeklyChart .chart-day {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    width: 100% !important;
+    height: 190px !important;
+    min-width: 0 !important;
+    gap: 7px !important;
+}
+
+#weeklyChart .chart-percentage {
+    display: block !important;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0B1F3A;
+}
+
+#weeklyChart .chart-bar-area {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-end !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 45px;
+    height: 125px !important;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: #F1F5F9;
+    border-radius: 7px 7px 0 0;
+}
+
+#weeklyChart .chart-bar {
+    display: block !important;
+    width: 100% !important;
+    min-height: 3px;
+    flex-shrink: 0;
+    background: #14B8A6;
+    border-radius: 7px 7px 0 0;
+    transition: height 0.4s ease;
+}
+
+#weeklyChart .chart-bar.today {
+    background: #0B1F3A;
+}
+
+#weeklyChart .chart-day-name {
+    display: block !important;
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+@media(max-width: 600px) {
+    #weeklyChart {
+        gap: 4px !important;
+        min-height: 180px !important;
+    }
+
+    #weeklyChart .chart-day {
+        height: 165px !important;
+    }
+
+    #weeklyChart .chart-bar-area {
+        height: 105px !important;
+        max-width: 30px;
+    }
+
+    #weeklyChart .chart-percentage,
+    #weeklyChart .chart-day-name {
+        font-size: 9px;
+    }
+}
