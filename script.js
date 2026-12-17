@@ -1,8 +1,8 @@
 
-/* ==========================================
-   HABITLY - WEEK 3
-   Streaks, Chart and Filters
-========================================== */
+/* =========================================
+   HABITLY - WEEK 3 JAVASCRIPT
+   CodGen Frontend Internship
+========================================= */
 
 
 /* 1. SELECT HTML ELEMENTS */
@@ -12,61 +12,54 @@ const habitInput = document.getElementById("habitInput");
 const habitEmoji = document.getElementById("habitEmoji");
 
 const habitGrid = document.getElementById("habitGrid");
-const emptyState = document.getElementById("emptyState");
-const emptyTitle = document.getElementById("emptyTitle");
-const emptyDescription = document.getElementById("emptyDescription");
-
-const formMessage = document.getElementById("formMessage");
+const habitCount = document.getElementById("habitCount");
 
 const doneTodayElement = document.getElementById("doneToday");
 const bestStreakElement = document.getElementById("bestStreak");
-const weeklyProgressElement = document.getElementById("weeklyProgress");
+const weeklyPercentageElement = document.getElementById("weeklyPercentage");
 
-const habitCountElement = document.getElementById("habitCount");
 const currentDateElement = document.getElementById("currentDate");
+
+const weeklyChart = document.getElementById("weeklyChart");
+
+const emptyState = document.getElementById("emptyState");
+const formMessage = document.getElementById("formMessage");
 
 const quoteText = document.getElementById("quoteText");
 const quoteAuthor = document.getElementById("quoteAuthor");
 
-const weeklyChart = document.getElementById("weeklyChart");
-
 const filterButtons = document.querySelectorAll(".filter-btn");
 
 
-/* 2. LOCAL STORAGE KEY */
-
-const STORAGE_KEY = "habitly_week2_habits";
-
-
-/* 3. DEFAULT HABITS */
+/* 2. INITIAL DATA */
 
 const defaultHabits = [
     {
-        id: "habit-1",
+        id: 1,
         name: "Daily Exercise",
         emoji: "🏃",
         completedDates: []
     },
     {
-        id: "habit-2",
+        id: 2,
         name: "Meditation",
         emoji: "🧘",
         completedDates: []
     },
     {
-        id: "habit-3",
+        id: 3,
         name: "Learn Coding",
         emoji: "💻",
         completedDates: []
     },
     {
-        id: "habit-4",
+        id: 4,
         name: "Read book",
         emoji: "📚",
         completedDates: []
     },
     {
-        id: "habit-5",
+        id: 5,
         name: "Walking",
         emoji: "🚶",
         completedDates: []
@@ -74,54 +67,38 @@ const defaultHabits = [
 ];
 
 
-/* 4. LOAD SAVED HABITS */
+/* 3. LOAD DATA FROM LOCAL STORAGE */
 
 function loadHabits() {
 
     try {
 
-        const savedData = localStorage.getItem(STORAGE_KEY);
+        const savedData = localStorage.getItem("habitlyData");
 
         if (savedData === null) {
-
             return defaultHabits.map(habit => ({
                 ...habit,
                 completedDates: []
             }));
-
         }
 
         const parsedData = JSON.parse(savedData);
 
         if (!Array.isArray(parsedData)) {
-            throw new Error("Invalid habit data");
+            return [];
         }
 
-        return parsedData
-            .filter(habit =>
-                habit &&
-                typeof habit.id === "string" &&
-                typeof habit.name === "string" &&
-                typeof habit.emoji === "string" &&
-                Array.isArray(habit.completedDates)
-            )
-            .map(habit => ({
-                ...habit,
-
-                completedDates: [
-                    ...new Set(
-                        habit.completedDates.filter(date =>
-                            typeof date === "string" &&
-                            /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-                            isValidDateString(date)
-                        )
-                    )
-                ]
-            }));
+        return parsedData.filter(habit =>
+            habit &&
+            Number.isFinite(habit.id) &&
+            typeof habit.name === "string" &&
+            typeof habit.emoji === "string" &&
+            Array.isArray(habit.completedDates)
+        );
 
     } catch (error) {
 
-        console.error("Error loading habits:", error);
+        console.error("Unable to load habits:", error);
 
         return defaultHabits.map(habit => ({
             ...habit,
@@ -132,24 +109,34 @@ function loadHabits() {
 
 }
 
-
-/* 5. MAIN HABITS ARRAY */
-
 let habits = loadHabits();
-
-
-/* 6. CURRENT FILTER */
 
 let currentFilter = "all";
 
 
-/* 7. DATE HELPER FUNCTIONS */
+/* 4. SAVE DATA */
 
-/*
-   Returns date in YYYY-MM-DD format.
+function saveHabits() {
 
-   Uses local time, not UTC.
-*/
+    try {
+
+        localStorage.setItem(
+            "habitlyData",
+            JSON.stringify(habits)
+        );
+
+    } catch (error) {
+
+        console.error("Unable to save habits:", error);
+
+        showMessage("Unable to save data. Check browser storage.", "error");
+
+    }
+
+}
+
+
+/* 5. LOCAL DATE STRING */
 
 function getDateString(daysAgo = 0) {
 
@@ -157,58 +144,19 @@ function getDateString(daysAgo = 0) {
 
     date.setDate(date.getDate() - daysAgo);
 
-    const year = date.getFullYear();
-
-    const month = String(
-        date.getMonth() + 1
-    ).padStart(2, "0");
-
-    const day = String(
-        date.getDate()
-    ).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
+    return date.toLocaleDateString("en-CA");
 
 }
 
 
-/* Validate saved date strings */
+/* 6. DISPLAY CURRENT DATE */
 
-function isValidDateString(dateString) {
+function displayDate() {
 
-    const date = new Date(
-        dateString + "T12:00:00"
-    );
-
-    return !Number.isNaN(date.getTime()) &&
-        dateString ===
-        `${date.getFullYear()}-${String(
-            date.getMonth() + 1
-        ).padStart(2, "0")}-${String(
-            date.getDate()
-        ).padStart(2, "0")}`;
-
-}
-
-
-/* Convert date string to local Date */
-
-function parseLocalDate(dateString) {
-
-    const [year, month, day] =
-        dateString.split("-").map(Number);
-
-    return new Date(year, month - 1, day, 12);
-
-}
-
-
-/* 8. DISPLAY CURRENT DATE */
-
-function displayCurrentDate() {
+    const today = new Date();
 
     currentDateElement.textContent =
-        new Date().toLocaleDateString("en-IN", {
+        today.toLocaleDateString("en-IN", {
             weekday: "long",
             day: "numeric",
             month: "long",
@@ -218,86 +166,46 @@ function displayCurrentDate() {
 }
 
 
-/* 9. SAVE HABITS */
+/* 7. CHECK COMPLETION */
 
-function saveHabits() {
+function isCompletedToday(habit) {
 
-    try {
-
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(habits)
-        );
-
-        return true;
-
-    } catch (error) {
-
-        console.error("Error saving habits:", error);
-
-        showMessage(
-            "Unable to save data. Check browser storage.",
-            "error"
-        );
-
-        return false;
-
-    }
+    return habit.completedDates.includes(
+        getDateString()
+    );
 
 }
 
 
-/* 10. SHOW MESSAGE */
-
-function showMessage(message, type = "success") {
-
-    formMessage.textContent = message;
-
-    formMessage.className =
-        `form-message ${type}`;
-
-}
-
-
-/* ==========================================
-   WEEK 3 FEATURE 1: STREAK CALCULATION
-========================================== */
-
-
-/* 11. CALCULATE CURRENT STREAK */
-
-/*
-   If today is completed:
-   Start counting from today.
-
-   If today is pending:
-   Start counting from yesterday.
-
-   If a day is missed:
-   Stop counting.
-*/
+/* 8. CALCULATE STREAK */
 
 function calculateStreak(completedDates) {
 
-    const completedSet = new Set(completedDates);
-
-    const today = getDateString();
-
-    let daysAgo = completedSet.has(today) ? 0 : 1;
+    const completed = new Set(completedDates);
 
     let streak = 0;
 
-    while (true) {
+    const today = getDateString();
 
-        const date = getDateString(daysAgo);
+    const yesterday = getDateString(1);
 
-        if (!completedSet.has(date)) {
+    let startDay;
+
+    if (completed.has(today)) {
+        startDay = 0;
+    } else if (completed.has(yesterday)) {
+        startDay = 1;
+    } else {
+        return 0;
+    }
+
+    for (let i = startDay; ; i++) {
+
+        if (completed.has(getDateString(i))) {
+            streak++;
+        } else {
             break;
         }
-
-        streak++;
-
-        daysAgo++;
 
     }
 
@@ -306,286 +214,145 @@ function calculateStreak(completedDates) {
 }
 
 
-/* ==========================================
-   WEEK 3 FEATURE 2: DYNAMIC HABIT CARDS
-========================================== */
-
-
-/* 12. CREATE HABIT CARD */
+/* 9. DISPLAY HABIT CARDS */
 
 function createHabitCard(habit) {
 
-    const today = getDateString();
+    const completed = isCompletedToday(habit);
 
-    const isCompleted =
-        habit.completedDates.includes(today);
-
-    const streakCount =
-        calculateStreak(habit.completedDates);
-
-
-    /* Main card */
+    const streak = calculateStreak(habit.completedDates);
 
     const card = document.createElement("div");
 
-    card.className = isCompleted
+    card.className = completed
         ? "habit-card completed"
         : "habit-card";
 
-
-    /* Top section */
-
     const top = document.createElement("div");
-
     top.className = "habit-top";
 
-
-    /* Emoji */
-
     const icon = document.createElement("div");
-
     icon.className = "habit-icon";
-
     icon.textContent = habit.emoji;
 
-
-    /* Delete button */
-
     const deleteButton = document.createElement("button");
-
-    deleteButton.type = "button";
-
     deleteButton.className = "delete-btn";
-
+    deleteButton.type = "button";
     deleteButton.textContent = "Delete";
 
-    deleteButton.setAttribute(
-        "aria-label",
-        `Delete ${habit.name}`
-    );
-
-    deleteButton.addEventListener("click", function () {
-
+    deleteButton.addEventListener("click", () => {
         deleteHabit(habit.id);
-
     });
 
-
-    top.appendChild(icon);
-    top.appendChild(deleteButton);
+    top.append(icon, deleteButton);
 
 
-    /* Habit name */
-
-    const name = document.createElement("h3");
-
-    name.textContent = habit.name;
+    const title = document.createElement("h3");
+    title.textContent = habit.name;
 
 
-    /* Streak display */
-
-    const streak = document.createElement("p");
-
-    streak.className = "streak";
+    const streakElement = document.createElement("div");
+    streakElement.className = "streak";
 
     const flame = document.createElement("span");
-
     flame.textContent = "🔥";
 
     const streakText = document.createElement("span");
+    streakText.className = "streak-number";
+    streakText.textContent =
+        `${streak} ${streak === 1 ? "Day" : "Days"} Streak`;
 
-    streakText.innerHTML =
-        `<strong class="streak-number">${streakCount}</strong> ${streakCount === 1 ? "Day" : "Days"} Streak`;
+    streakElement.append(flame, streakText);
 
-
-    streak.appendChild(flame);
-    streak.appendChild(streakText);
-
-
-    /* Complete button */
 
     const completeButton = document.createElement("button");
 
     completeButton.type = "button";
-
     completeButton.className = "complete-btn";
 
-    completeButton.textContent = isCompleted
+    completeButton.textContent = completed
         ? "✓ Completed"
         : "Complete";
 
-    completeButton.addEventListener("click", function () {
-
-        toggleCompletion(habit.id);
-
+    completeButton.addEventListener("click", () => {
+        toggleHabit(habit.id);
     });
 
 
-    /* Append all elements */
-
-    card.appendChild(top);
-    card.appendChild(name);
-    card.appendChild(streak);
-    card.appendChild(completeButton);
+    card.append(
+        top,
+        title,
+        streakElement,
+        completeButton
+    );
 
     return card;
 
 }
 
 
-/* ==========================================
-   WEEK 3 FEATURE 3: FILTERS
-========================================== */
-
-
-/* 13. GET FILTERED HABITS */
-
-function getFilteredHabits() {
-
-    const today = getDateString();
-
-    if (currentFilter === "done") {
-
-        return habits.filter(habit =>
-            habit.completedDates.includes(today)
-        );
-
-    }
-
-    if (currentFilter === "pending") {
-
-        return habits.filter(habit =>
-            !habit.completedDates.includes(today)
-        );
-
-    }
-
-    return habits;
-
-}
-
-
-/* 14. CHANGE ACTIVE FILTER */
-
-function setActiveFilter(filter) {
-
-    currentFilter = filter;
-
-    filterButtons.forEach(button => {
-
-        const isActive =
-            button.dataset.filter === currentFilter;
-
-        button.classList.toggle("active", isActive);
-
-        button.setAttribute(
-            "aria-pressed",
-            String(isActive)
-        );
-
-    });
-
-    renderHabits();
-
-}
-
-
-/* Filter button events */
-
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", function () {
-
-        setActiveFilter(button.dataset.filter);
-
-    });
-
-});
-
-
-/* ==========================================
-   WEEK 3 FEATURE 4: RENDER HABITS
-========================================== */
-
-
-/* 15. RENDER HABITS */
+/* 10. RENDER ALL HABITS */
 
 function renderHabits() {
 
     habitGrid.innerHTML = "";
 
-    const filteredHabits = getFilteredHabits();
+    let filteredHabits = habits;
 
+    if (currentFilter === "done") {
 
-    /* Create cards */
+        filteredHabits = habits.filter(habit =>
+            isCompletedToday(habit)
+        );
 
-    filteredHabits.forEach(habit => {
+    } else if (currentFilter === "pending") {
 
-        const card = createHabitCard(habit);
-
-        habitGrid.appendChild(card);
-
-    });
-
-
-    /* Empty state */
-
-    emptyState.hidden = filteredHabits.length !== 0;
-
-
-    if (habits.length === 0) {
-
-        emptyTitle.textContent = "No habits yet!";
-
-        emptyDescription.textContent =
-            "Add your first habit and start building a better routine.";
-
-    } else if (filteredHabits.length === 0) {
-
-        if (currentFilter === "done") {
-
-            emptyTitle.textContent =
-                "No completed habits yet!";
-
-            emptyDescription.textContent =
-                "Complete a habit today to see it here.";
-
-        } else {
-
-            emptyTitle.textContent =
-                "All habits completed! 🎉";
-
-            emptyDescription.textContent =
-                "Great work! You have completed all your habits today.";
-
-        }
+        filteredHabits = habits.filter(habit =>
+            !isCompletedToday(habit)
+        );
 
     }
 
-
-    /* Total habit count */
-
-    habitCountElement.textContent =
+    habitCount.textContent =
         `${habits.length} ${habits.length === 1 ? "Habit" : "Habits"}`;
 
 
-    /* Update other sections */
+    if (filteredHabits.length === 0) {
 
-    updateSummary();
+        emptyState.hidden = false;
 
-    renderWeeklyChart();
+        if (habits.length === 0) {
+            emptyState.querySelector("h3").textContent =
+                "No habits yet!";
+            emptyState.querySelector("p").textContent =
+                "Add your first habit to start building a better routine.";
+        } else {
+            emptyState.querySelector("h3").textContent =
+                "No habits found!";
+            emptyState.querySelector("p").textContent =
+                "Try selecting another filter.";
+        }
+
+    } else {
+
+        emptyState.hidden = true;
+
+        filteredHabits.forEach(habit => {
+
+            const card = createHabitCard(habit);
+
+            habitGrid.appendChild(card);
+
+        });
+
+    }
 
 }
 
 
-/* ==========================================
-   WEEK 3 FEATURE 5: ADD HABIT
-========================================== */
+/* 11. ADD NEW HABIT */
 
-
-/* 16. ADD NEW HABIT */
-
-function addHabit(event) {
+habitForm.addEventListener("submit", function(event) {
 
     event.preventDefault();
 
@@ -593,24 +360,13 @@ function addHabit(event) {
 
     const emoji = habitEmoji.value;
 
-
-    /* Empty validation */
-
     if (!name) {
 
-        showMessage(
-            "Please enter a habit name.",
-            "error"
-        );
-
-        habitInput.focus();
+        showMessage("Please enter a habit name.", "error");
 
         return;
 
     }
-
-
-    /* Duplicate validation */
 
     const duplicate = habits.some(habit =>
         habit.name.toLowerCase() === name.toLowerCase()
@@ -618,28 +374,15 @@ function addHabit(event) {
 
     if (duplicate) {
 
-        showMessage(
-            "This habit already exists. Try another name.",
-            "error"
-        );
-
-        habitInput.focus();
+        showMessage("This habit already exists!", "error");
 
         return;
 
     }
 
-
-    /* New habit object */
-
     const newHabit = {
 
-        id: (
-            typeof crypto !== "undefined" &&
-            typeof crypto.randomUUID === "function"
-        )
-            ? crypto.randomUUID()
-            : `habit-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        id: Date.now(),
 
         name: name,
 
@@ -649,258 +392,175 @@ function addHabit(event) {
 
     };
 
-
     habits.push(newHabit);
 
+    saveHabits();
 
-    if (!saveHabits()) {
+    currentFilter = "all";
 
-        habits.pop();
-
-        return;
-
-    }
-
-
-    /* Keep the currently selected filter */
-
-    renderHabits();
-
-    showMessage(
-        "Habit added successfully!",
-        "success"
-    );
+    updateActiveFilter();
 
     habitForm.reset();
 
     habitInput.focus();
 
-}
+    showMessage("Habit added successfully!", "success");
+
+    updateApp();
+
+});
 
 
-/* ==========================================
-   WEEK 3 FEATURE 6: COMPLETE / UNDO
-========================================== */
+/* 12. COMPLETE OR UNDO HABIT */
 
-
-/* 17. TOGGLE COMPLETION */
-
-function toggleCompletion(habitId) {
-
-    const today = getDateString();
+function toggleHabit(id) {
 
     const habit = habits.find(item =>
-        item.id === habitId
+        item.id === id
     );
 
     if (!habit) return;
 
+    const today = getDateString();
 
-    const alreadyCompleted =
-        habit.completedDates.includes(today);
+    const index = habit.completedDates.indexOf(today);
 
+    if (index !== -1) {
 
-    const previousDates = [
-        ...habit.completedDates
-    ];
+        habit.completedDates.splice(index, 1);
 
-
-    if (alreadyCompleted) {
-
-        /* Undo today's completion */
-
-        habit.completedDates =
-            habit.completedDates.filter(date =>
-                date !== today
-            );
-
-        showMessage(
-            "Habit marked as incomplete.",
-            "success"
-        );
+        showMessage("Habit marked as pending.", "success");
 
     } else {
 
-        /* Mark completed */
-
         habit.completedDates.push(today);
 
-        showMessage(
-            "Great job! Habit completed today. 🎉",
-            "success"
+        showMessage("Great job! Habit completed.", "success");
+
+    }
+
+    saveHabits();
+
+    updateApp();
+
+}
+
+
+/* 13. DELETE HABIT */
+
+function deleteHabit(id) {
+
+    const confirmed = confirm(
+        "Are you sure you want to delete this habit?"
+    );
+
+    if (!confirmed) return;
+
+    habits = habits.filter(habit =>
+        habit.id !== id
+    );
+
+    saveHabits();
+
+    showMessage("Habit deleted successfully.", "success");
+
+    updateApp();
+
+}
+
+
+/* 14. FILTER HABITS */
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        currentFilter = this.dataset.filter;
+
+        updateActiveFilter();
+
+        renderHabits();
+
+    });
+
+});
+
+
+function updateActiveFilter() {
+
+    filterButtons.forEach(button => {
+
+        button.classList.toggle(
+            "active",
+            button.dataset.filter === currentFilter
         );
 
-    }
-
-
-    if (!saveHabits()) {
-
-        habit.completedDates = previousDates;
-
-        return;
-
-    }
-
-
-    /*
-       Re-rendering applies the same filter.
-       For example, a completed habit disappears
-       from Pending automatically.
-    */
-
-    renderHabits();
+    });
 
 }
 
 
-/* ==========================================
-   WEEK 3 FEATURE 7: DELETE HABIT
-========================================== */
+/* 15. UPDATE SUMMARY STATISTICS */
 
+function updateStats() {
 
-/* 18. DELETE HABIT */
-
-function deleteHabit(habitId) {
-
-    const habit = habits.find(item =>
-        item.id === habitId
-    );
-
-    if (!habit) return;
-
-
-    const confirmation = confirm(
-        `Are you sure you want to delete "${habit.name}"?`
-    );
-
-    if (!confirmation) return;
-
-
-    const previousHabits = habits;
-
-    habits = habits.filter(item =>
-        item.id !== habitId
-    );
-
-
-    if (!saveHabits()) {
-
-        habits = previousHabits;
-
-        return;
-
-    }
-
-
-    renderHabits();
-
-    showMessage(
-        "Habit deleted successfully.",
-        "success"
-    );
-
-}
-
-
-/* ==========================================
-   WEEK 3 FEATURE 8: SUMMARY STATISTICS
-========================================== */
-
-
-/* 19. CALCULATE BEST CURRENT STREAK */
-
-function calculateBestStreak() {
-
-    if (habits.length === 0) return 0;
-
-    return habits.reduce(function (highest, habit) {
-
-        const currentStreak =
-            calculateStreak(habit.completedDates);
-
-        return Math.max(highest, currentStreak);
-
-    }, 0);
-
-}
-
-
-/* 20. CALCULATE WEEKLY PROGRESS */
-
-function calculateWeeklyProgress() {
-
-    if (habits.length === 0) return 0;
-
-    let totalCompleted = 0;
-
-    /* Last seven days */
-
-    for (let i = 0; i < 7; i++) {
-
-        const date = getDateString(i);
-
-        habits.forEach(function (habit) {
-
-            if (habit.completedDates.includes(date)) {
-
-                totalCompleted++;
-
-            }
-
-        });
-
-    }
-
-
-    const totalPossible = habits.length * 7;
-
-    return Math.round(
-        (totalCompleted / totalPossible) * 100
-    );
-
-}
-
-
-/* 21. UPDATE SUMMARY */
-
-function updateSummary() {
-
-    const today = getDateString();
-
-
-    /* Done Today */
+    const total = habits.length;
 
     const completedToday = habits.filter(habit =>
-        habit.completedDates.includes(today)
+        isCompletedToday(habit)
     ).length;
 
-
     doneTodayElement.textContent =
-        `${completedToday}/${habits.length}`;
+        `${completedToday}/${total}`;
 
 
-    /* Best current streak */
+    let bestStreak = 0;
+
+    habits.forEach(habit => {
+
+        const streak = calculateStreak(
+            habit.completedDates
+        );
+
+        if (streak > bestStreak) {
+            bestStreak = streak;
+        }
+
+    });
 
     bestStreakElement.textContent =
-        `${calculateBestStreak()} Days`;
+        `${bestStreak} ${bestStreak === 1 ? "Day" : "Days"}`;
 
 
-    /* Weekly progress */
+    let totalWeeklyCompletions = 0;
 
-    weeklyProgressElement.textContent =
-        `${calculateWeeklyProgress()}%`;
+    for (let day = 0; day < 7; day++) {
+
+        const date = getDateString(day);
+
+        totalWeeklyCompletions += habits.filter(habit =>
+            habit.completedDates.includes(date)
+        ).length;
+
+    }
+
+    const weeklyPercentage = total === 0
+        ? 0
+        : Math.round(
+            (totalWeeklyCompletions / (total * 7)) * 100
+        );
+
+    weeklyPercentageElement.textContent =
+        `${weeklyPercentage}%`;
 
 }
 
 
-/* ==========================================
-   WEEK 3 FEATURE 9: WEEKLY CHART
-========================================== */
+/* 16. GENERATE WEEKLY CHART */
 
+function renderWeeklyChart() {
 
-/* 22. GET LAST SEVEN DAYS */
-
-function getLastSevenDays() {
+    weeklyChart.innerHTML = "";
 
     const days = [];
 
@@ -908,70 +568,44 @@ function getLastSevenDays() {
 
         const date = getDateString(i);
 
-        const dateObject = parseLocalDate(date);
+        const completedCount = habits.filter(habit =>
+            habit.completedDates.includes(date)
+        ).length;
+
+        const percentage = habits.length === 0
+            ? 0
+            : Math.round(
+                (completedCount / habits.length) * 100
+            );
+
+        const dateObject = new Date(
+            date + "T12:00:00"
+        );
 
         const dayName = dateObject.toLocaleDateString(
-            "en-IN",
+            "en-US",
             { weekday: "short" }
         );
 
         days.push({
-
-            date: date,
-
-            day: dayName,
-
-            isToday: i === 0
-
+            date,
+            dayName,
+            percentage
         });
 
     }
 
-    return days;
 
-}
+    /* CREATE EACH DAY COLUMN */
 
+    days.forEach(day => {
 
-/* 23. CALCULATE DAILY COMPLETION PERCENTAGE */
+        const dayColumn = document.createElement("div");
 
-function calculateDailyProgress(date) {
-
-    if (habits.length === 0) return 0;
-
-    const completedCount = habits.filter(habit =>
-        habit.completedDates.includes(date)
-    ).length;
-
-    return Math.round(
-        (completedCount / habits.length) * 100
-    );
-
-}
+        dayColumn.className = "chart-day";
 
 
-/* 24. RENDER WEEKLY CHART */
-
-function renderWeeklyChart() {
-
-    weeklyChart.innerHTML = "";
-
-    const days = getLastSevenDays();
-
-
-    days.forEach(function (day) {
-
-        const percentage =
-            calculateDailyProgress(day.date);
-
-
-        /* Chart day container */
-
-        const dayContainer = document.createElement("div");
-
-        dayContainer.className = "chart-day";
-
-
-        /* Percentage label */
+        /* Percentage */
 
         const percentageLabel =
             document.createElement("span");
@@ -979,7 +613,7 @@ function renderWeeklyChart() {
         percentageLabel.className = "chart-percentage";
 
         percentageLabel.textContent =
-            `${percentage}%`;
+            `${day.percentage}%`;
 
 
         /* Bar background */
@@ -993,94 +627,98 @@ function renderWeeklyChart() {
 
         const bar = document.createElement("div");
 
-        bar.className = day.isToday
-            ? "chart-bar today"
-            : "chart-bar";
+        bar.className = "chart-bar";
+
+        bar.style.height = `${day.percentage}%`;
 
 
-        bar.style.height = `${percentage}%`;
+        if (day.date === getDateString()) {
 
-        bar.setAttribute("role", "img");
+            bar.classList.add("today");
 
-        bar.setAttribute(
-            "aria-label",
-            `${day.day}: ${percentage}% completed`
-        );
+        }
 
 
         /* Day name */
 
-        const dayName = document.createElement("span");
+        const dayLabel = document.createElement("span");
 
-        dayName.className = "chart-day-name";
+        dayLabel.className = "chart-day-name";
 
-        dayName.textContent = day.day;
+        dayLabel.textContent = day.dayName;
 
 
-        /* Append elements */
+        /* IMPORTANT: Correct nesting */
 
         barArea.appendChild(bar);
 
-        dayContainer.appendChild(percentageLabel);
+        dayColumn.appendChild(percentageLabel);
 
-        dayContainer.appendChild(barArea);
+        dayColumn.appendChild(barArea);
 
-        dayContainer.appendChild(dayName);
+        dayColumn.appendChild(dayLabel);
 
 
-        weeklyChart.appendChild(dayContainer);
+        weeklyChart.appendChild(dayColumn);
 
     });
 
 }
 
 
-/* ==========================================
-   WEEK 2 FEATURE: DAILY QUOTE
-========================================== */
+/* 17. DISPLAY FORM MESSAGES */
+
+let messageTimeout;
+
+function showMessage(message, type) {
+
+    formMessage.textContent = message;
+
+    formMessage.className =
+        `form-message ${type}`;
+
+    clearTimeout(messageTimeout);
+
+    messageTimeout = setTimeout(() => {
+
+        formMessage.textContent = "";
+
+        formMessage.className = "form-message";
+
+    }, 3000);
+
+}
 
 
-/* 25. FALLBACK QUOTES */
-
-const fallbackQuotes = [
-
-    {
-        quote: "Great things are done by a series of small things brought together.",
-        author: "Vincent van Gogh"
-    },
-
-    {
-        quote: "It always seems impossible until it's done.",
-        author: "Nelson Mandela"
-    },
-
-    {
-        quote: "Nothing will work unless you do.",
-        author: "Maya Angelou"
-    },
-
-    {
-        quote: "The secret of getting ahead is getting started.",
-        author: "Mark Twain"
-    },
-
-    {
-        quote: "Success is the sum of small efforts repeated day in and day out.",
-        author: "Robert Collier"
-    }
-
-];
-
-
-/* 26. LOAD DAILY QUOTE */
+/* 18. DAILY MOTIVATION */
 
 async function loadDailyQuote() {
 
-    quoteText.textContent =
-        "Loading your daily motivation...";
+    const fallbackQuotes = [
 
-    quoteAuthor.textContent = "";
+        {
+            quote: "Nothing will work unless you do.",
+            author: "Maya Angelou"
+        },
 
+        {
+            quote: "Great things are done by a series of small things brought together.",
+            author: "Vincent van Gogh"
+        },
+
+        {
+            quote: "The secret of getting ahead is getting started.",
+            author: "Mark Twain"
+        }
+
+    ];
+
+    const fallback = fallbackQuotes[
+        new Date().getDate() % fallbackQuotes.length
+    ];
+
+    quoteText.textContent = fallback.quote;
+    quoteAuthor.textContent = `- ${fallback.author}`;
 
     try {
 
@@ -1089,80 +727,54 @@ async function loadDailyQuote() {
         );
 
         if (!response.ok) {
-
-            throw new Error("Unable to fetch quote");
-
+            throw new Error("Quote request failed");
         }
-
 
         const data = await response.json();
 
+        if (data.quote && data.author) {
 
-        if (!data.quote || !data.author) {
+            quoteText.textContent = data.quote;
 
-            throw new Error("Invalid quote response");
+            quoteAuthor.textContent =
+                `- ${data.author}`;
 
         }
 
-
-        quoteText.textContent =
-            `"${data.quote}"`;
-
-        quoteAuthor.textContent =
-            `- ${data.author}`;
-
-
     } catch (error) {
 
-        console.error("Quote loading error:", error);
-
-
-        const randomIndex = Math.floor(
-            Math.random() * fallbackQuotes.length
-        );
-
-        const quote = fallbackQuotes[randomIndex];
-
-
-        quoteText.textContent =
-            `"${quote.quote}"`;
-
-        quoteAuthor.textContent =
-            `- ${quote.author}`;
+        console.log("Using offline motivational quote.");
 
     }
 
 }
 
 
-/* ==========================================
-   27. EVENT LISTENERS
-========================================== */
+/* 19. UPDATE APPLICATION */
 
-
-/* Add habit form */
-
-habitForm.addEventListener(
-    "submit",
-    addHabit
-);
-
-
-/* ==========================================
-   28. INITIALIZE APPLICATION
-========================================== */
-
-function initializeHabitly() {
-
-    displayCurrentDate();
+function updateApp() {
 
     renderHabits();
+
+    updateStats();
+
+    renderWeeklyChart();
+
+}
+
+
+/* 20. INITIALIZE APPLICATION */
+
+function initializeApp() {
+
+    displayDate();
+
+    updateActiveFilter();
+
+    updateApp();
 
     loadDailyQuote();
 
 }
 
-
-/* START APPLICATION */
-
-initializeHabitly();
+initializeApp();
