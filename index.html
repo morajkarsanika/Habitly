@@ -8,23 +8,22 @@
 
     <title>Habitly | Habit Tracker</title>
 
-    <!-- Google Font -->
+    <meta name="description"
+        content="Habitly - Track your habits, build streaks and improve your daily routine.">
+
+    <link rel="stylesheet" href="style.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- JavaScript -->
-    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Header -->
+    <!-- HEADER -->
+
     <header class="header">
 
         <div class="logo">
@@ -32,70 +31,115 @@
             <h1>Habitly</h1>
         </div>
 
-        <p class="date" id="currentDate"></p>
+        <div class="date" id="currentDate"></div>
 
     </header>
 
 
-    <!-- Main Content -->
+    <!-- MAIN CONTAINER -->
+
     <main class="container">
 
-        <!-- Summary Statistics -->
+        <!-- SUMMARY CARDS -->
+
         <section class="stats">
 
-            <article class="stat-card">
+            <div class="stat-card">
                 <div class="stat-icon">✅</div>
                 <p>Done Today</p>
                 <h2 id="doneToday">0/0</h2>
-            </article>
+            </div>
 
-            <article class="stat-card">
+            <div class="stat-card">
                 <div class="stat-icon">🔥</div>
                 <p>Best Streak</p>
-                <h2>12 Days</h2>
-            </article>
+                <h2 id="bestStreak">0 Days</h2>
+            </div>
 
-            <article class="stat-card">
+            <div class="stat-card">
                 <div class="stat-icon">📊</div>
                 <p>This Week</p>
-                <h2>78%</h2>
-            </article>
-
-        </section>
-
-
-        <!-- Daily Quote -->
-        <section class="quote-card">
-
-            <div class="quote-icon">💡</div>
-
-            <div>
-                <h3>Daily Motivation</h3>
-                <p id="dailyQuote">Loading your daily quote...</p>
-                <small id="quoteAuthor"></small>
+                <h2 id="weeklyProgress">0%</h2>
             </div>
 
         </section>
 
 
-        <!-- Habits Section -->
+        <!-- DAILY MOTIVATION -->
+
+        <section class="quote-card">
+
+            <div class="quote-icon">💡</div>
+
+            <div class="quote-content">
+
+                <h3>Daily Motivation</h3>
+
+                <p id="quoteText">
+                    Loading your daily motivation...
+                </p>
+
+                <small id="quoteAuthor"></small>
+
+            </div>
+
+        </section>
+
+
+        <!-- HABITS SECTION -->
+
         <section class="habits-section">
+
+            <!-- HEADING -->
 
             <div class="section-header">
 
                 <div>
                     <h2>My Habits</h2>
-                    <p>Stay consistent. Build better habits.</p>
-                </div>
 
-                <span class="habit-count" id="habitCount">
-                    0 Habits
-                </span>
+                    <p>Stay consistent. Build better habits.</p>
+
+                    <p class="habit-count" id="habitCount">
+                        0 Habits
+                    </p>
+                </div>
 
             </div>
 
 
-            <!-- Add Habit Form -->
+            <!-- WEEK 3 FILTER BUTTONS -->
+
+            <div class="filter-section">
+
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="done"
+                    aria-pressed="false">
+                    Done Today
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="pending"
+                    aria-pressed="false">
+                    Pending
+                </button>
+
+            </div>
+
+
+            <!-- ADD HABIT FORM -->
+
             <form class="add-habit-form" id="habitForm">
 
                 <input
@@ -104,21 +148,25 @@
                     placeholder="Enter a new habit..."
                     maxlength="50"
                     autocomplete="off"
-                    aria-label="New habit name"
+                    aria-label="Enter a new habit"
+                    required
                 >
 
-                <select id="habitEmoji" aria-label="Choose habit emoji">
+                <select
+                    id="habitEmoji"
+                    aria-label="Select habit emoji">
 
                     <option value="📚">📚</option>
-                    <option value="💧">💧</option>
                     <option value="🏃">🏃</option>
                     <option value="🧘">🧘</option>
                     <option value="💻">💻</option>
+                    <option value="💧">💧</option>
+                    <option value="🚶">🚶</option>
                     <option value="🎯">🎯</option>
                     <option value="✍️">✍️</option>
                     <option value="🎨">🎨</option>
-                    <option value="🚴">🚴</option>
-                    <option value="🌱">🌱</option>
+                    <option value="🥗">🥗</option>
+                    <option value="😴">😴</option>
                     <option value="🎵">🎵</option>
 
                 </select>
@@ -129,42 +177,97 @@
 
             </form>
 
-            <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            <!-- FORM MESSAGE -->
+
+            <p
+                class="form-message"
+                id="formMessage"
+                role="status"
+                aria-live="polite">
+            </p>
 
 
-            <!-- Habit Cards Generated By JavaScript -->
+            <!-- HABIT CARDS -->
+
             <div class="habit-grid" id="habitGrid">
+
+                <!-- Cards generated through JavaScript -->
 
             </div>
 
 
-            <!-- Empty State -->
-            <div id="emptyState" class="empty-state" hidden>
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state" id="emptyState" hidden>
 
                 <div class="empty-icon">🌱</div>
 
-                <h3>No habits yet!</h3>
+                <h3 id="emptyTitle">No habits yet!</h3>
 
-                <p>
-                    Start building better habits by adding your first habit.
+                <p id="emptyDescription">
+                    Add your first habit and start building a better routine.
                 </p>
 
             </div>
 
         </section>
 
+
+        <!-- WEEK 3 WEEKLY CHART -->
+
+        <section class="chart-section">
+
+            <div class="chart-heading">
+
+                <div>
+                    <h2>Weekly Progress</h2>
+
+                    <p>Your habit completion over the last 7 days.</p>
+                </div>
+
+                <span class="chart-icon">📊</span>
+
+            </div>
+
+
+            <!-- CHART GENERATED USING JAVASCRIPT -->
+
+            <div
+                class="weekly-chart"
+                id="weeklyChart"
+                aria-label="Weekly habit completion chart">
+
+                <!-- Seven bars generated dynamically -->
+
+            </div>
+
+        </section>
+
+
     </main>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
+
     <footer class="footer">
 
         <p>
-            Built with the CodGen Frontend Internship |
-            <a href="https://codgen.in">codgen.in</a>
+            Built with ❤️ for the CodGen Frontend Internship |
+            <a href="https://codgen.in"
+                target="_blank"
+                rel="noopener noreferrer">
+                codgen.in
+            </a>
         </p>
 
     </footer>
 
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
 </body>
+
 </html>
