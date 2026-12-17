@@ -1,7 +1,7 @@
 
 /* ==========================================
-   HABITLY - WEEK 2
-   Complete Responsive Styling
+   HABITLY - WEEK 3
+   Streaks, Chart and Filters
 ========================================== */
 
 
@@ -17,6 +17,7 @@
 
     --text: #334155;
     --gray: #64748B;
+
     --light-gray: #E2E8F0;
     --light-teal: #CCFBF1;
 
@@ -28,7 +29,7 @@
 }
 
 
-/* 2. RESET AND GLOBAL STYLING */
+/* 2. RESET */
 
 * {
     margin: 0;
@@ -102,7 +103,6 @@ select:focus-visible {
 .container {
     width: 84%;
     max-width: 1200px;
-
     margin: 35px auto;
 }
 
@@ -112,7 +112,6 @@ select:focus-visible {
 .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-
     gap: 22px;
 
     margin-bottom: 35px;
@@ -120,7 +119,6 @@ select:focus-visible {
 
 .stat-card {
     background: var(--white);
-
     padding: 24px;
 
     border: 1px solid var(--light-gray);
@@ -134,7 +132,6 @@ select:focus-visible {
 
 .stat-card:hover {
     transform: translateY(-4px);
-
     box-shadow: 0 8px 20px rgba(11, 31, 58, 0.10);
 }
 
@@ -153,7 +150,6 @@ select:focus-visible {
     color: var(--navy);
     font-size: 25px;
     font-weight: 700;
-
     margin-top: 8px;
 }
 
@@ -166,7 +162,6 @@ select:focus-visible {
     gap: 15px;
 
     background: var(--white);
-
     padding: 20px 24px;
 
     margin-bottom: 35px;
@@ -189,7 +184,6 @@ select:focus-visible {
 .quote-card h3 {
     color: var(--navy);
     font-size: 16px;
-
     margin-bottom: 5px;
 }
 
@@ -203,7 +197,6 @@ select:focus-visible {
     display: block;
     color: var(--gray);
     font-size: 12px;
-
     margin-top: 7px;
 }
 
@@ -226,7 +219,6 @@ select:focus-visible {
     color: var(--navy);
     font-size: 26px;
     font-weight: 700;
-
     margin-bottom: 5px;
 }
 
@@ -242,7 +234,6 @@ select:focus-visible {
     color: var(--teal-dark);
 
     padding: 5px 13px;
-
     border-radius: 20px;
 
     font-size: 12px !important;
@@ -252,7 +243,49 @@ select:focus-visible {
 }
 
 
-/* 8. ADD HABIT FORM */
+/* 8. WEEK 3 FILTER BUTTONS */
+
+.filter-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    margin: 22px 0 20px;
+}
+
+.filter-btn {
+    padding: 9px 19px;
+
+    background: var(--white);
+    color: var(--gray);
+
+    border: 1px solid var(--light-gray);
+    border-radius: 25px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal-dark);
+}
+
+.filter-btn.active {
+    background: var(--teal);
+    color: var(--white);
+    border-color: var(--teal);
+
+    box-shadow: 0 3px 8px rgba(20, 184, 166, 0.2);
+}
+
+
+/* 9. ADD HABIT FORM */
 
 #habitForm.add-habit-form {
     display: flex;
@@ -264,7 +297,6 @@ select:focus-visible {
     background: var(--white);
 
     padding: 16px;
-
     margin-top: 20px;
     margin-bottom: 10px;
 
@@ -275,7 +307,7 @@ select:focus-visible {
 }
 
 
-/* Habit input */
+/* Input */
 
 #habitForm #habitInput {
     flex: 1;
@@ -291,7 +323,6 @@ select:focus-visible {
     border-radius: 8px;
 
     font-size: 14px;
-
     outline: none;
 
     transition: 0.3s ease;
@@ -303,7 +334,6 @@ select:focus-visible {
 
 #habitForm #habitInput:focus {
     border-color: var(--teal);
-
     box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.12);
 }
 
@@ -323,7 +353,6 @@ select:focus-visible {
     border-radius: 8px;
 
     font-size: 20px;
-
     cursor: pointer;
 }
 
@@ -350,10 +379,8 @@ select:focus-visible {
 
 #habitForm button.add-btn:hover {
     background: var(--teal-dark);
-
     transform: translateY(-2px);
-
-    box-shadow: 0 4px 10px rgba(20, 184, 166, 0.20);
+    box-shadow: 0 4px 10px rgba(20, 184, 166, 0.2);
 }
 
 #habitForm button.add-btn:active {
@@ -365,7 +392,6 @@ select:focus-visible {
 
 .form-message {
     min-height: 25px;
-
     margin: 4px 0 12px;
 
     font-size: 13px;
@@ -381,26 +407,23 @@ select:focus-visible {
 }
 
 
-/* 9. HABIT GRID */
+/* 10. HABIT GRID */
 
 #habitGrid.habit-grid {
     display: grid;
-
     grid-template-columns: repeat(3, minmax(0, 1fr));
 
     gap: 25px;
-
     margin-top: 20px;
 }
 
 
-/* 10. HABIT CARD */
+/* 11. HABIT CARD */
 
 .habit-card {
     min-width: 0;
 
     background: var(--white);
-
     padding: 22px;
 
     border: 1px solid var(--light-gray);
@@ -415,12 +438,8 @@ select:focus-visible {
 
 .habit-card:hover {
     transform: translateY(-5px);
-
     box-shadow: 0 8px 20px rgba(11, 31, 58, 0.12);
 }
-
-
-/* Habit top */
 
 .habit-top {
     display: flex;
@@ -429,9 +448,6 @@ select:focus-visible {
 
     margin-bottom: 15px;
 }
-
-
-/* Habit icon */
 
 .habit-icon {
     width: 55px;
@@ -442,14 +458,10 @@ select:focus-visible {
     justify-content: center;
 
     background: var(--light-teal);
-
     border-radius: 12px;
 
     font-size: 28px;
 }
-
-
-/* Habit name */
 
 .habit-card h3 {
     color: var(--navy);
@@ -457,14 +469,17 @@ select:focus-visible {
     font-weight: 700;
 
     margin-bottom: 8px;
-
     overflow-wrap: anywhere;
 }
 
 
-/* Streak text */
+/* 12. WEEK 3 STREAK COUNTER */
 
 .streak {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
     color: var(--teal-dark);
 
     font-size: 13px;
@@ -473,12 +488,16 @@ select:focus-visible {
     margin-bottom: 18px;
 }
 
+.streak-number {
+    color: var(--navy);
+    font-weight: 700;
+}
 
-/* 11. COMPLETE BUTTON */
+
+/* 13. COMPLETE BUTTON */
 
 .habit-card button.complete-btn {
     display: block;
-
     width: 100%;
 
     padding: 12px;
@@ -493,7 +512,6 @@ select:focus-visible {
     font-weight: 600;
 
     cursor: pointer;
-
     transition: all 0.3s ease;
 }
 
@@ -505,9 +523,6 @@ select:focus-visible {
 .habit-card button.complete-btn:active {
     transform: scale(0.98);
 }
-
-
-/* Completed card */
 
 .habit-card.completed {
     border-color: var(--teal);
@@ -522,7 +537,7 @@ select:focus-visible {
 }
 
 
-/* 12. DELETE BUTTON */
+/* 14. DELETE BUTTON */
 
 .habit-card button.delete-btn {
     display: inline-flex;
@@ -541,7 +556,6 @@ select:focus-visible {
     font-weight: 600;
 
     cursor: pointer;
-
     transition: all 0.3s ease;
 }
 
@@ -552,7 +566,7 @@ select:focus-visible {
 }
 
 
-/* 13. EMPTY STATE */
+/* 15. EMPTY STATE */
 
 .empty-state {
     background: var(--white);
@@ -585,14 +599,126 @@ select:focus-visible {
 }
 
 
-/* 14. FOOTER */
+/* 16. WEEK 3 WEEKLY CHART */
+
+.chart-section {
+    background: var(--white);
+
+    padding: 25px;
+
+    margin: 35px 0 45px;
+
+    border: 1px solid var(--light-gray);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
+}
+
+.chart-heading h2 {
+    color: var(--navy);
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.chart-heading p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.chart-icon {
+    font-size: 27px;
+}
+
+
+/* Chart container */
+
+.weekly-chart {
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 12px;
+
+    min-height: 190px;
+
+    padding-top: 10px;
+}
+
+
+/* Individual bar */
+
+.chart-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+
+    min-width: 0;
+    height: 190px;
+
+    gap: 8px;
+}
+
+.chart-percentage {
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.chart-bar-area {
+    width: 100%;
+    max-width: 48px;
+
+    height: 130px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    background: #F1F5F9;
+
+    border-radius: 7px 7px 0 0;
+
+    overflow: hidden;
+}
+
+.chart-bar {
+    width: 100%;
+    min-height: 0;
+
+    background: var(--teal);
+
+    border-radius: 7px 7px 0 0;
+
+    transition: height 0.5s ease;
+}
+
+.chart-bar.today {
+    background: var(--navy);
+}
+
+.chart-day-name {
+    color: var(--gray);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* 17. FOOTER */
 
 .footer {
     background: var(--navy);
     color: var(--white);
 
     text-align: center;
-
     padding: 20px;
 
     font-size: 13px;
@@ -608,7 +734,7 @@ select:focus-visible {
 }
 
 
-/* 15. TABLET RESPONSIVENESS */
+/* 18. TABLET RESPONSIVENESS */
 
 @media screen and (max-width: 900px) {
 
@@ -627,16 +753,12 @@ select:focus-visible {
 }
 
 
-/* 16. MOBILE RESPONSIVENESS */
+/* 19. MOBILE RESPONSIVENESS */
 
 @media screen and (max-width: 600px) {
 
     .header {
         padding: 16px 5%;
-
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
     }
 
     .logo h1 {
@@ -653,12 +775,11 @@ select:focus-visible {
         margin: 25px auto;
     }
 
-    /* Summary cards */
+    /* Summary */
 
     .stats {
         grid-template-columns: 1fr;
         gap: 15px;
-
         margin-bottom: 28px;
     }
 
@@ -670,7 +791,7 @@ select:focus-visible {
         font-size: 23px;
     }
 
-    /* Motivation */
+    /* Quote */
 
     .quote-card {
         padding: 16px;
@@ -683,12 +804,23 @@ select:focus-visible {
         font-size: 24px;
     }
 
-    /* Add habit */
+    /* Filters */
+
+    .filter-section {
+        gap: 8px;
+        margin: 18px 0;
+    }
+
+    .filter-btn {
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+
+    /* Form */
 
     #habitForm.add-habit-form {
         display: flex;
         flex-wrap: wrap;
-
         gap: 10px;
 
         padding: 13px;
@@ -709,18 +841,50 @@ select:focus-visible {
         min-height: 44px;
     }
 
-    /* Habit cards */
+    /* Cards */
 
     #habitGrid.habit-grid {
         grid-template-columns: 1fr;
-
         gap: 18px;
-
         margin-top: 20px;
     }
 
     .habit-card {
         padding: 20px;
+    }
+
+    /* Chart */
+
+    .chart-section {
+        padding: 17px 12px;
+    }
+
+    .chart-heading h2 {
+        font-size: 19px;
+    }
+
+    .chart-heading p {
+        font-size: 11px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+
+    .chart-day {
+        height: 170px;
+    }
+
+    .chart-bar-area {
+        height: 115px;
+    }
+
+    .chart-day-name {
+        font-size: 10px;
+    }
+
+    .chart-percentage {
+        font-size: 9px;
     }
 
     /* Footer */
@@ -731,7 +895,7 @@ select:focus-visible {
 }
 
 
-/* 17. SMALL MOBILE */
+/* 20. SMALL MOBILE */
 
 @media screen and (max-width: 380px) {
 
@@ -743,15 +907,20 @@ select:focus-visible {
         font-size: 10px;
     }
 
-    .section-header h2 {
-        font-size: 22px;
+    .filter-btn {
+        padding: 8px 10px;
+        font-size: 11px;
     }
 
-    .habit-card {
-        padding: 18px;
+    .chart-section {
+        padding: 14px 8px;
     }
 
-    #habitForm.add-habit-form {
-        padding: 11px;
+    .chart-day-name {
+        font-size: 9px;
+    }
+
+    .chart-percentage {
+        font-size: 8px;
     }
 }
