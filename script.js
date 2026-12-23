@@ -1,11 +1,3 @@
-
-/* =========================================
-   HABITLY - WEEK 4 FINAL JAVASCRIPT
-   CodGen Frontend Internship
-   Original Week 3 functionality preserved
-========================================= */
-
-
 /* 1. SELECT ELEMENTS */
 
 const habitForm = document.getElementById("habitForm");
@@ -175,140 +167,49 @@ function displayDate() {
 }
 
 
-/* 7. WEEK 4 - DARK MODE */
+/* 7. THEME */
 
 const THEME_STORAGE_KEY = "habitlyTheme";
-
-const prefersDarkMode = window.matchMedia(
-    "(prefers-color-scheme: dark)"
-);
-
+const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)");
 
 function applyTheme(theme) {
-
     const isDark = theme === "dark";
+    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
 
-    document.body.setAttribute(
-        "data-theme",
-        isDark ? "dark" : "light"
-    );
-
+    document.documentElement.dataset.theme = theme;
     themeIcon.textContent = isDark ? "☀️" : "🌙";
-
-    themeToggle.setAttribute(
-        "aria-label",
-        isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
-
-    themeToggle.setAttribute(
-        "aria-pressed",
-        String(isDark)
-    );
-
-    themeToggle.setAttribute(
-        "title",
-        isDark ? "Switch to light mode" : "Switch to dark mode"
-    );
-
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
 }
 
+function getSavedTheme() {
+    try {
+        const theme = localStorage.getItem(THEME_STORAGE_KEY);
+        return theme === "dark" || theme === "light" ? theme : null;
+    } catch (error) {
+        return null;
+    }
+}
 
 function loadTheme() {
-
-    let savedTheme = null;
-
-    try {
-
-        savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-
-    } catch (error) {
-
-        console.error("Unable to load theme preference:", error);
-
-    }
-
-    if (savedTheme === "dark" || savedTheme === "light") {
-
-        applyTheme(savedTheme);
-
-    } else {
-
-        applyTheme(
-            prefersDarkMode.matches ? "dark" : "light"
-        );
-
-    }
-
+    applyTheme(getSavedTheme() || (prefersDarkMode.matches ? "dark" : "light"));
 }
 
-
-/* Save user's theme selection */
-
-themeToggle.addEventListener("click", function() {
-
-    const currentTheme = document.body.getAttribute("data-theme");
-
-    const newTheme = currentTheme === "dark"
-        ? "light"
-        : "dark";
+themeToggle.addEventListener("click", () => {
+    const newTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
 
     applyTheme(newTheme);
 
     try {
-
-        localStorage.setItem(
-            THEME_STORAGE_KEY,
-            newTheme
-        );
-
+        localStorage.setItem(THEME_STORAGE_KEY, newTheme);
     } catch (error) {
-
         console.error("Unable to save theme preference:", error);
-
     }
-
 });
 
-
-/* Follow device theme only if user has not selected a theme */
-
-function handleSystemThemeChange(event) {
-
-    let savedTheme = null;
-
-    try {
-
-        savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-
-    } catch (error) {
-
-        console.error("Unable to read theme preference:", error);
-
-    }
-
-    if (savedTheme !== "dark" && savedTheme !== "light") {
-
-        applyTheme(event.matches ? "dark" : "light");
-
-    }
-
-}
-
-
-if (typeof prefersDarkMode.addEventListener === "function") {
-
-    prefersDarkMode.addEventListener(
-        "change",
-        handleSystemThemeChange
-    );
-
-} else {
-
-    // Support older browsers
-
-    prefersDarkMode.addListener(handleSystemThemeChange);
-
-}
+prefersDarkMode.addEventListener("change", () => {
+    if (!getSavedTheme()) loadTheme();
+});
 
 
 /* 8. COMPLETION CHECK */
@@ -353,9 +254,10 @@ function calculateStreak(completedDates) {
 }
 
 
-/* 10. WEEK 4 - TRACK STREAK CHANGES */
+/* 10. ANIMATION STATE */
 
 const previousStreaks = new Map();
+const shownCards = new Set();
 
 
 /* 11. CREATE HABIT CARD */
@@ -370,6 +272,12 @@ function createHabitCard(habit) {
     card.className = completed
         ? "habit-card completed"
         : "habit-card";
+
+    /* Fade in only the first time a card appears */
+    if (!shownCards.has(habit.id)) {
+        card.classList.add("enter");
+        shownCards.add(habit.id);
+    }
 
     const top = document.createElement("div");
     top.className = "habit-top";
@@ -412,15 +320,14 @@ function createHabitCard(habit) {
     streakText.textContent =
         `${streak} ${streak === 1 ? "Day" : "Days"} Streak`;
 
-    /* Animate streak only when its value changes */
-
+    /* Bump the streak only when its value changes */
     const previousStreak = previousStreaks.get(habit.id);
 
     if (
         previousStreak !== undefined &&
         previousStreak !== streak
     ) {
-        streakText.classList.add("streak-changed");
+        streakText.classList.add("bump");
     }
 
     previousStreaks.set(habit.id, streak);
@@ -430,6 +337,7 @@ function createHabitCard(habit) {
     const completeButton = document.createElement("button");
 
     completeButton.type = "button";
+    completeButton.dataset.id = habit.id;
     completeButton.className = "complete-btn";
 
     completeButton.textContent = completed
@@ -448,18 +356,20 @@ function createHabitCard(habit) {
         String(completed)
     );
 
-    /* WEEK 4 - COMPLETE BUTTON ANIMATION */
-
     completeButton.addEventListener("click", () => {
 
-        completeButton.classList.add("pop");
+        if (!completed) completeButton.classList.add("pop");
         completeButton.disabled = true;
 
         window.setTimeout(() => {
 
             toggleHabit(habit.id);
 
-        }, 180);
+            /* Keep keyboard focus after the cards are redrawn */
+            const next = habitGrid.querySelector(`.complete-btn[data-id="${habit.id}"]`);
+            (next || document.querySelector(".filter-btn.active")).focus();
+
+        }, completed ? 0 : 250);
 
     });
 
@@ -721,78 +631,46 @@ function updateStats() {
 
 /* 18. WEEKLY PROGRESS CHART */
 
+function createChartDay() {
+
+    const column = document.createElement("div");
+    column.className = "chart-day";
+    column.innerHTML = `
+        <span class="chart-percentage"></span>
+        <div class="chart-bar-area"><div class="chart-bar"></div></div>
+        <span class="chart-day-name"></span>`;
+
+    return column;
+
+}
+
 function renderWeeklyChart() {
 
-    weeklyChart.innerHTML = "";
+    /* Bars are created once, so later changes animate smoothly */
+    if (weeklyChart.children.length === 0) {
+        for (let i = 0; i < 7; i++) weeklyChart.appendChild(createChartDay());
+        weeklyChart.offsetHeight; /* draw at zero height first */
+    }
 
-    const fragment = document.createDocumentFragment();
+    [...weeklyChart.children].forEach((column, index) => {
 
-    for (let i = 6; i >= 0; i--) {
-
-        const date = getDateString(i);
-
+        const date = getDateString(6 - index);
         const completedCount = habits.filter(habit =>
             habit.completedDates.includes(date)
         ).length;
-
         const percentage = habits.length === 0
             ? 0
-            : Math.round(
-                (completedCount / habits.length) * 100
-            );
+            : Math.round((completedCount / habits.length) * 100);
+        const bar = column.querySelector(".chart-bar");
 
-        const dateObject = new Date(date + "T12:00:00");
+        column.querySelector(".chart-percentage").textContent = `${percentage}%`;
+        column.querySelector(".chart-day-name").textContent =
+            new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { weekday: "short" });
 
-        const dayName = dateObject.toLocaleDateString(
-            "en-US",
-            { weekday: "short" }
-        );
+        bar.style.height = `${percentage}%`;
+        bar.classList.toggle("today", index === 6);
 
-        const dayColumn = document.createElement("div");
-        dayColumn.className = "chart-day";
-
-        const percentageLabel = document.createElement("span");
-
-        percentageLabel.className = "chart-percentage";
-        percentageLabel.textContent = `${percentage}%`;
-
-        const barArea = document.createElement("div");
-        barArea.className = "chart-bar-area";
-
-        const bar = document.createElement("div");
-
-        bar.className = "chart-bar";
-
-        bar.style.height = `${Math.max(percentage, 2)}%`;
-
-        if (i === 0) {
-            bar.classList.add("today");
-        }
-
-        const dayLabel = document.createElement("span");
-
-        dayLabel.className = "chart-day-name";
-        dayLabel.textContent = dayName;
-
-        barArea.appendChild(bar);
-
-        dayColumn.append(
-            percentageLabel,
-            barArea,
-            dayLabel
-        );
-
-        fragment.appendChild(dayColumn);
-
-    }
-
-    weeklyChart.appendChild(fragment);
-
-    console.log(
-        "Weekly chart rendered:",
-        weeklyChart.children.length,
-        "days"
-    );
+    });
 
 }
 
@@ -869,7 +747,7 @@ async function loadDailyQuote() {
 
     } catch (error) {
 
-        console.log("Using offline motivational quote.");
+        /* Offline: the fallback quote stays on screen */
 
     }
 
