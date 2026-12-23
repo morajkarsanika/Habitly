@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Habitly | Build Better Habits</title>
+
+    <meta name="description" content="Habitly is a simple habit tracker with daily streaks, weekly progress and dark mode.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+
+    <!-- Set the theme before the page is drawn -->
+    <script>
+        (function () {
+            let theme = null;
+            try { theme = localStorage.getItem("habitlyTheme"); } catch (error) {}
+            if (theme !== "dark" && theme !== "light") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="logo">
+            <span aria-hidden="true">🌱</span>
+            <h1>Habitly</h1>
+        </div>
+
+        <div class="header-actions">
+
+            <div class="date" id="currentDate"></div>
+
+            <!-- DARK MODE TOGGLE -->
+            <button
+                type="button"
+                id="themeToggle"
+                class="theme-toggle"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+                title="Switch theme">
+
+                <span id="themeIcon" aria-hidden="true">🌙</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- SUMMARY CARDS -->
+        <section class="stats" aria-label="Habit summary">
+
+            <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">✅</div>
+                <p>Done Today</p>
+                <h2 id="doneToday">0/0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">🔥</div>
+                <p>Best Streak</p>
+                <h2 id="bestStreak">0 Days</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" aria-hidden="true">📊</div>
+                <p>This Week</p>
+                <h2 id="weeklyPercentage">0%</h2>
+            </div>
+
+        </section>
+
+
+        <!-- DAILY MOTIVATION -->
+        <section class="quote-card">
+
+            <div class="quote-icon" aria-hidden="true">💡</div>
+
+            <div class="quote-content">
+
+                <h3>Daily Motivation</h3>
+
+                <p id="quoteText">
+                    Loading your daily motivation...
+                </p>
+
+                <small id="quoteAuthor"></small>
+
+            </div>
+
+        </section>
+
+
+        <!-- HABITS SECTION -->
+        <section class="habits-section">
+
+            <div class="section-header">
+
+                <h2>My Habits</h2>
+
+                <p>Stay consistent. Build better habits.</p>
+
+                <span class="habit-count" id="habitCount">
+                    0 Habits
+                </span>
+
+            </div>
+
+
+            <!-- FILTER BUTTONS -->
+            <div class="filter-section" role="group" aria-label="Filter habits">
+
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="done"
+                    aria-pressed="false">
+                    Done Today
+                </button>
+
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="pending"
+                    aria-pressed="false">
+                    Pending
+                </button>
+
+            </div>
+
+
+            <!-- ADD HABIT FORM -->
+            <form id="habitForm" class="add-habit-form">
+
+                <input
+                    type="text"
+                    id="habitInput"
+                    aria-label="New habit name"
+                    placeholder="Enter a new habit..."
+                    maxlength="50"
+                    autocomplete="off"
+                    required
+                >
+
+                <select id="habitEmoji" aria-label="Choose habit emoji">
+
+                    <option value="📚">📚</option>
+                    <option value="🏃">🏃</option>
+                    <option value="🧘">🧘</option>
+                    <option value="💻">💻</option>
+                    <option value="💧">💧</option>
+                    <option value="🚶">🚶</option>
+                    <option value="✍️">✍️</option>
+                    <option value="🎯">🎯</option>
+                    <option value="🎨">🎨</option>
+                    <option value="🥗">🥗</option>
+                    <option value="😴">😴</option>
+
+                </select>
+
+                <button type="submit" class="add-btn">
+                    + Add Habit
+                </button>
+
+            </form>
+
+
+            <!-- FORM MESSAGE -->
+            <p
+                id="formMessage"
+                class="form-message"
+                role="status"
+                aria-live="polite">
+            </p>
+
+
+            <!-- HABIT CARDS GENERATED BY JAVASCRIPT -->
+            <div id="habitGrid" class="habit-grid"></div>
+
+
+            <!-- EMPTY STATE -->
+            <div id="emptyState" class="empty-state" hidden>
+
+                <div class="empty-icon" aria-hidden="true">🌱</div>
+
+                <h3>No habits found!</h3>
+
+                <p>Add a new habit or change your filter.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEEKLY PROGRESS -->
+        <section class="chart-section">
+
+            <div class="chart-heading">
+
+                <div>
+                    <h2>Weekly Progress</h2>
+                    <p>Your habit completion this week, Monday to Sunday.</p>
+                </div>
+
+                <div class="chart-icon" aria-hidden="true">📊</div>
+
+            </div>
+
+
+            <!-- CHART BARS GENERATED BY JAVASCRIPT -->
+            <div
+                id="weeklyChart"
+                class="weekly-chart"
+                role="group"
+                aria-label="Weekly habit completion chart">
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            Built with ❤️ during the CodGen Frontend Internship |
+            <a href="https://codgen.in" target="_blank" rel="noopener noreferrer">
+                codgen.in
+            </a>
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
