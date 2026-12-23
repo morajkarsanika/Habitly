@@ -54,6 +54,12 @@ function getDateString(daysAgo = 0) {
 }
 
 
+/* Days since Monday of the current week (Monday = 0) */
+function getTodayIndex() {
+    return (new Date().getDay() + 6) % 7;
+}
+
+
 function normalizeDate(value) {
 
     if (typeof value !== "string") return null;
@@ -607,7 +613,7 @@ function updateStats() {
 
     let totalWeeklyCompletions = 0;
 
-    for (let day = 0; day < 7; day++) {
+    for (let day = 0; day <= getTodayIndex(); day++) {
 
         const date = getDateString(day);
 
@@ -654,7 +660,8 @@ function renderWeeklyChart() {
 
     [...weeklyChart.children].forEach((column, index) => {
 
-        const date = getDateString(6 - index);
+        /* Columns run Monday to Sunday; later days have a negative offset */
+        const date = getDateString(getTodayIndex() - index);
         const completedCount = habits.filter(habit =>
             habit.completedDates.includes(date)
         ).length;
@@ -668,7 +675,7 @@ function renderWeeklyChart() {
             new Date(`${date}T12:00:00`).toLocaleDateString("en-US", { weekday: "short" });
 
         bar.style.height = `${percentage}%`;
-        bar.classList.toggle("today", index === 6);
+        bar.classList.toggle("today", index === getTodayIndex());
 
     });
 
