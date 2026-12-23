@@ -10,6 +10,18 @@
     <meta name="description" content="Habitly is a simple habit tracker with daily streaks, weekly progress and dark mode.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
 
+    <!-- Set the theme before the page is drawn -->
+    <script>
+        (function () {
+            let theme = null;
+            try { theme = localStorage.getItem("habitlyTheme"); } catch (error) {}
+            if (theme !== "dark" && theme !== "light") {
+                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            }
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
+
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,17 +32,6 @@
 
 <body>
 
-    <!-- Apply the theme before the page is drawn, to avoid a light flash -->
-    <script>
-        (function () {
-            let theme = null;
-            try { theme = localStorage.getItem("habitlyTheme"); } catch (error) {}
-            if (theme !== "dark" && theme !== "light") {
-                theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-            }
-            document.body.setAttribute("data-theme", theme);
-        })();
-    </script>
 
     <!-- HEADER -->
     <header class="header">
