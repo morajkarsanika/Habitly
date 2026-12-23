@@ -1,378 +1,246 @@
-
-/* =====================================
-   HABITLY - WEEK 4 ADDITIONS
-   Original Week 3 layout preserved
-===================================== */
-
-
-/* 1. HEADER THEME TOGGLE */
-
-.header-actions {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+/* 1. Theme variables */
+:root {
+    color-scheme: light;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --header: #0f1f38;
+    --header-text: #f1f5f9;
+    --header-border: #6b7d99;
+    --heading: #0f1f38;
+    --text: #334155;
+    --muted: #526077;
+    --border: #dbe3ee;
+    --field-border: #76859b;
+    --accent: #14b8a6;
+    --accent-text: #0f766e;
+    --on-accent: #062b29;
+    --accent-soft: #ddf7f3;
+    --danger: #b91c1c;
+    --danger-soft: #fdecec;
+    --track: #e6edf5;
+    --shadow: 0 5px 18px rgba(15, 31, 56, 0.08);
 }
 
-.theme-toggle {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: transparent;
-    color: white;
-
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    border-radius: 50%;
-
-    font-size: 19px;
-    cursor: pointer;
-
-    transition:
-        background 0.3s ease,
-        transform 0.3s ease;
-}
-
-.theme-toggle:hover {
-    background: rgba(255, 255, 255, 0.15);
-    transform: rotate(15deg);
-}
-
-
-/* 2. SMOOTH THEME TRANSITION */
-
-body,
-.header,
-.stat-card,
-.quote-card,
-.habit-card,
-.chart-section,
-.empty-state,
-#habitForm.add-habit-form,
-#habitForm #habitInput,
-#habitForm #habitEmoji,
-.filter-section .filter-btn,
-.habit-count,
-.footer {
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-
-/* 3. DARK MODE COLOUR VARIABLES */
-
-body[data-theme="dark"] {
+[data-theme="dark"] {
     color-scheme: dark;
-
-    --navy: #E2E8F0;
-    --teal: #14B8A6;
-    --teal-dark: #5EEAD4;
-    --bg: #0B1220;
-    --white: #14213A;
-    --text: #CBD5E1;
-    --muted: #A3B1C2;
-    --border: #2B3B52;
-    --shadow: 0 5px 18px rgba(0, 0, 0, 0.22);
+    --bg: #0b1220;
+    --card: #14213a;
+    --header: #101c30;
+    --heading: #e8eef6;
+    --text: #cbd5e1;
+    --muted: #a3b1c2;
+    --border: #2b3b52;
+    --field-border: #6b7d99;
+    --accent-text: #5eead4;
+    --accent-soft: #164e4a;
+    --danger: #fca5a5;
+    --danger-soft: #3b202a;
+    --track: #26364f;
+    --shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
 }
 
+/* 2. Base */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* 4. DARK MODE HEADER */
-
-body[data-theme="dark"] .header {
-    background: #101C30;
-    border-bottom-color: var(--teal);
-}
-
-body[data-theme="dark"] .date {
-    color: #CBD5E1;
-}
-
-
-/* 5. DARK MODE MAIN BACKGROUNDS */
-
-body[data-theme="dark"] .stat-card,
-body[data-theme="dark"] .quote-card,
-body[data-theme="dark"] .habit-card,
-body[data-theme="dark"] .chart-section,
-body[data-theme="dark"] .empty-state,
-body[data-theme="dark"] #habitForm.add-habit-form {
-    background: #14213A;
-    border-color: var(--border);
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
     color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }
 
-
-/* 6. DARK MODE TEXT */
-
-body[data-theme="dark"] .stat-card h2,
-body[data-theme="dark"] .quote-content h3,
-body[data-theme="dark"] .section-header h2,
-body[data-theme="dark"] .habit-card h3,
-body[data-theme="dark"] .streak-number,
-body[data-theme="dark"] .chart-heading h2,
-body[data-theme="dark"] .empty-state h3 {
-    color: #F1F5F9;
-}
-
-body[data-theme="dark"] .stat-card p,
-body[data-theme="dark"] .section-header p,
-body[data-theme="dark"] .quote-content p,
-body[data-theme="dark"] .quote-content small,
-body[data-theme="dark"] .chart-heading p,
-body[data-theme="dark"] .empty-state p {
-    color: #A3B1C2;
-}
-
-
-/* 7. DARK MODE HABIT COUNT */
-
-body[data-theme="dark"] .habit-count {
-    background: #164E4A;
-    color: #99F6E4;
-}
-
-
-/* 8. DARK MODE FILTERS */
-
-body[data-theme="dark"] .filter-section .filter-btn {
-    background: #14213A;
-    color: #CBD5E1;
-    border-color: #334155;
-}
-
-body[data-theme="dark"] .filter-section .filter-btn.active {
-    background: var(--teal);
-    color: #062B29;
-    border-color: var(--teal);
-}
-
-body[data-theme="dark"] .filter-section .filter-btn:hover {
-    border-color: var(--teal);
-    color: var(--teal-dark);
-}
-
-body[data-theme="dark"] .filter-section .filter-btn.active:hover {
-    background: var(--teal-dark);
-    color: #062B29;
-}
-
-
-/* 9. DARK MODE INPUT FORM */
-
-body[data-theme="dark"] #habitForm #habitInput,
-body[data-theme="dark"] #habitForm #habitEmoji {
-    background: #0F1B2D;
-    color: #F1F5F9;
-    border-color: #40516A;
-}
-
-body[data-theme="dark"] #habitForm #habitInput::placeholder {
-    color: #94A3B8;
-}
-
-body[data-theme="dark"] #habitForm #habitInput:focus,
-body[data-theme="dark"] #habitForm #habitEmoji:focus {
-    border-color: var(--teal);
-}
-
-
-/* 10. DARK MODE HABIT ICON */
-
-body[data-theme="dark"] .habit-icon {
-    background: #164E4A;
-}
-
-
-/* 11. DARK MODE DELETE BUTTON */
-
-body[data-theme="dark"] .habit-card button.delete-btn {
-    background: #3B202A;
-    color: #FCA5A5;
-    border-color: #713444;
-}
-
-body[data-theme="dark"] .habit-card button.delete-btn:hover {
-    background: #DC2626;
-    color: white;
-}
-
-
-/* 12. DARK MODE COMPLETED HABIT */
-
-body[data-theme="dark"] .habit-card.completed {
-    background: #16313A;
-    border-color: var(--teal);
-}
-
-body[data-theme="dark"] .habit-card.completed button.complete-btn {
-    background: #0F766E;
-    color: white;
-}
-
-
-/* 13. DARK MODE CHART */
-
-body[data-theme="dark"] .chart-section {
-    background: #14213A;
-}
-
-body[data-theme="dark"] #weeklyChart .chart-percentage {
-    color: #E2E8F0;
-}
-
-body[data-theme="dark"] #weeklyChart .chart-bar-area {
-    background: #26364F;
-}
-
-body[data-theme="dark"] #weeklyChart .chart-bar {
-    background: #14B8A6;
-}
-
-body[data-theme="dark"] #weeklyChart .chart-bar.today {
-    background: #5EEAD4;
-}
-
-body[data-theme="dark"] #weeklyChart .chart-day-name {
-    color: #A3B1C2;
-}
-
-
-/* 14. DARK MODE FOOTER */
-
-body[data-theme="dark"] .footer {
-    background: #101C30;
-    color: #E2E8F0;
-}
-
-body[data-theme="dark"] .footer a {
-    color: #5EEAD4;
-}
-
-
-/* 15. HABIT CARD FADE-IN ANIMATION */
-
-.habit-card {
-    animation: habitFadeIn 0.45s ease both;
-}
-
-@keyframes habitFadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-/* 16. COMPLETE BUTTON POP ANIMATION */
-
-.habit-card button.complete-btn.pop {
-    animation: completePop 0.25s ease;
-}
-
-@keyframes completePop {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(0.94);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
-
-/* 17. WEEKLY CHART GROW ANIMATION */
-
-#weeklyChart .chart-bar {
-    transform: scaleY(0);
-    transform-origin: bottom;
-    animation: chartGrow 0.75s ease forwards;
-}
-
-@keyframes chartGrow {
-    from {
-        transform: scaleY(0);
-    }
-
-    to {
-        transform: scaleY(1);
-    }
-}
-
-
-/* 18. STREAK NUMBER ANIMATION */
-
-.streak-number.streak-changed {
-    display: inline-block;
-    animation: streakPop 0.4s ease;
-}
-
-@keyframes streakPop {
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.3);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-}
-
-
-/* 19. KEYBOARD ACCESSIBILITY */
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-    outline: 3px solid var(--teal);
+[hidden] { display: none !important; }
+h1, h2, h3 { color: var(--heading); line-height: 1.25; }
+button, input, select { font: inherit; }
+button, select { min-height: 44px; cursor: pointer; }
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
 }
 
-
-/* 20. REDUCED MOTION SUPPORT */
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
+/* 3. Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px max(16px, calc((100% - 960px) / 2));
+    background: var(--header);
+    color: var(--header-text);
+    border-bottom: 4px solid var(--accent);
 }
 
+.logo, .header-actions { display: flex; align-items: center; gap: 10px; }
+.logo { font-size: 1.4rem; }
+.logo h1 { color: var(--header-text); font-size: 1.4rem; }
+.date { font-size: 0.85rem; text-align: right; }
 
-/* 21. MOBILE THEME TOGGLE */
-
-@media screen and (max-width: 600px) {
-
-    .header-actions {
-        gap: 8px;
-    }
-
-    .theme-toggle {
-        width: 32px;
-        height: 32px;
-        font-size: 16px;
-        flex-shrink: 0;
-    }
-
+.theme-toggle {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--header-border);
+    border-radius: 50%;
+    background: transparent;
 }
+
+/* 4. Layout and cards */
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 992px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.stat-card, .quote-card, .habit-card, .chart-section, .empty-state {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stat-card { text-align: center; }
+.stat-card p { color: var(--muted); font-size: 0.85rem; }
+
+.quote-card { display: flex; gap: 14px; border-left: 4px solid var(--accent); }
+.quote-content small { color: var(--muted); }
+
+/* 5. Habits */
+.section-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px 12px;
+}
+
+.section-header p { grid-row: 2; color: var(--muted); }
+
+.habit-count {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 4px 12px;
+    border-radius: 99px;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.filter-section { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+
+.filter-btn {
+    padding: 0 18px;
+    border: 1px solid var(--field-border);
+    border-radius: 99px;
+    background: var(--card);
+    color: var(--text);
+}
+
+.filter-btn.active, .add-btn, .complete-btn {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--on-accent);
+    font-weight: 600;
+}
+
+.add-habit-form { display: flex; flex-wrap: wrap; gap: 8px; }
+
+#habitInput, #habitEmoji {
+    min-height: 44px;
+    border: 1px solid var(--field-border);
+    border-radius: 10px;
+    background: var(--card);
+    color: var(--text);
+    padding: 0 12px;
+}
+
+#habitInput { flex: 1 1 200px; min-width: 0; }
+.add-btn { padding: 0 20px; border-radius: 10px; }
+
+.form-message { min-height: 1.5em; margin: 8px 0; font-weight: 600; }
+.form-message.success { color: var(--accent-text); }
+.form-message.error { color: var(--danger); }
+
+.habit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.habit-card { display: flex; flex-direction: column; gap: 12px; }
+.habit-card.completed { border-color: var(--accent); background: var(--accent-soft); }
+.habit-top { display: flex; justify-content: space-between; align-items: center; }
+.habit-icon { font-size: 2rem; }
+
+.delete-btn {
+    padding: 0 14px;
+    border: 1px solid var(--danger);
+    border-radius: 10px;
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.streak { display: flex; gap: 6px; font-weight: 600; }
+.streak-number { display: inline-block; }
+.complete-btn { margin-top: auto; border-radius: 10px; }
+.empty-state { text-align: center; }
+.empty-icon { font-size: 2.5rem; }
+
+/* 6. Weekly chart */
+.chart-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.chart-heading p { color: var(--muted); }
+.weekly-chart { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.chart-day { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.75rem; }
+
+.chart-bar-area {
+    display: flex;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 44px;
+    height: 160px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--track);
+}
+
+.chart-bar { width: 100%; height: 0; background: var(--accent-text); }
+.chart-bar.today { background: var(--accent); }
+
+/* 7. Footer */
+.footer { padding: 20px 16px; text-align: center; background: var(--header); color: var(--header-text); }
+.footer a { display: inline-block; padding: 10px; color: var(--header-text); }
+
+/* 8. Small screens */
+@media (max-width: 600px) {
+    .date { max-width: 110px; font-size: 0.72rem; }
+    .stats { gap: 8px; }
+    .stat-card { padding: 12px 4px; }
+    .stat-card h2 { font-size: 1.15rem; }
+    .stat-card p { font-size: 0.75rem; }
+    #habitEmoji { flex: 0 0 80px; }
+    #habitInput { flex-basis: calc(100% - 88px); }
+    .add-btn { width: 100%; }
+}
+
+/* 9. Motion (only for visitors who allow it) */
+@media (prefers-reduced-motion: no-preference) {
+    body, .header, .footer, .stat-card, .quote-card, .habit-card, .chart-section,
+    .empty-state, .filter-btn, .habit-count, #habitInput, #habitEmoji, .chart-bar-area {
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    .habit-card.enter { animation: fade-in 0.45s ease both; }
+    .complete-btn.pop { animation: pop 0.25s ease; }
+    .streak-number.bump { animation: bump 0.4s ease; }
+    .chart-bar { transition: height 0.75s ease, background-color 0.3s; }
+}
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes pop { 50% { transform: scale(0.92); } }
+@keyframes bump { 50% { transform: scale(1.3); } }
