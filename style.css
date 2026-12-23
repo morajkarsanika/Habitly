@@ -1,7 +1,10 @@
 
-/* =====================================
-   HABITLY - WEEK 3 FINAL CSS
-===================================== */
+/* =========================================
+   HABITLY - WEEK 4 CSS
+   Responsive layout, dark mode and animations
+========================================= */
+
+/* 1. ROOT VARIABLES */
 
 :root {
     --navy: #0B1F3A;
@@ -12,7 +15,15 @@
     --text: #334155;
     --muted: #64748B;
     --border: #E2E8F0;
-    --shadow: 0 5px 18px rgba(11,31,58,0.07);
+    --shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    --card-bg: #FFFFFF;
+    --input-bg: #FFFFFF;
+    --soft-bg: #F1F5F9;
+    --success-bg: #DCFCE7;
+    --success-text: #166534;
+    --danger: #EF4444;
+    --chart-track: #E2E8F0;
+    --transition: 0.3s ease;
 }
 
 * {
@@ -21,882 +32,789 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
+    min-height: 100vh;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
 }
 
-button, input, select {
-    font-family: inherit;
+button,
+input,
+select {
+    font: inherit;
 }
 
-/* HEADER */
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 2. MAIN CONTAINER */
+
+.app-container {
+    width: min(1150px, 92%);
+    margin: 0 auto;
+}
+
+/* 3. HEADER */
 
 .header {
-    width: 100%;
-    background: var(--navy);
-    color: white;
-    padding: 17px 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 5px solid var(--teal);
+    padding: 25px 0;
+    margin-bottom: 20px;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 9px;
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1px;
 }
 
 .logo span {
-    font-size: 27px;
+    margin-right: 5px;
 }
 
-.logo h1 {
-    font-size: 25px;
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
 }
 
 .date {
-    font-size: 12px;
-    color: #CBD5E1;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
 }
 
-/* MAIN */
-
-.container {
-    width: 88%;
-    max-width: 1200px;
-    margin: 35px auto;
+.theme-toggle {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--card-bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    transition: transform var(--transition), background var(--transition);
 }
 
-/* SUMMARY */
+.theme-toggle:hover {
+    transform: rotate(15deg) scale(1.06);
+}
 
-.stats {
+/* 4. STATISTICS */
+
+.stats-section {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-bottom: 30px;
+    gap: 20px;
+    margin-bottom: 25px;
 }
 
 .stat-card {
-    background: white;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    background: var(--card-bg);
     padding: 23px;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 15px;
     box-shadow: var(--shadow);
+    transition: transform var(--transition), background var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
 }
 
 .stat-icon {
-    font-size: 27px;
-    margin-bottom: 7px;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--soft-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    flex-shrink: 0;
 }
 
-.stat-card p {
+.stat-label {
     color: var(--muted);
     font-size: 13px;
+    margin-bottom: 7px;
 }
 
 .stat-card h2 {
     color: var(--navy);
-    font-size: 25px;
-    margin-top: 5px;
+    font-size: 23px;
+    font-weight: 800;
 }
 
-/* MOTIVATION */
+/* 5. QUOTE */
 
 .quote-card {
     display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    background: white;
-    padding: 20px;
-    margin-bottom: 32px;
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    box-shadow: var(--shadow);
+    align-items: center;
+    gap: 17px;
+    padding: 22px;
+    margin-bottom: 35px;
+    background: linear-gradient(110deg, #E0F2FE, #CCFBF1);
+    border-radius: 15px;
 }
 
 .quote-icon {
     font-size: 27px;
 }
 
-.quote-content h3 {
-    color: var(--navy);
-    font-size: 16px;
+#quoteText {
+    color: #164E63;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.6;
 }
 
-.quote-content p {
-    font-size: 14px;
-    margin-top: 5px;
-    overflow-wrap: anywhere;
-}
-
-.quote-content small {
-    display: block;
-    color: var(--muted);
+#quoteAuthor {
+    display: inline-block;
+    color: #0F766E;
     font-size: 12px;
-    margin-top: 6px;
+    margin-top: 7px;
 }
 
-/* HABITS HEADING */
+/* 6. SECTION HEADINGS */
 
-.section-header {
+.habits-section,
+.chart-section {
+    margin-bottom: 38px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 20px;
 }
 
-.section-header h2 {
+.section-heading h2 {
     color: var(--navy);
-    font-size: 27px;
+    font-size: 21px;
+    margin-bottom: 6px;
 }
 
-.section-header p {
+.section-heading p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
 .habit-count {
-    display: inline-block;
-    background: #CCFBF1;
-    color: #0F766E;
-    padding: 5px 13px;
+    color: var(--teal-dark);
+    background: var(--soft-bg);
+    padding: 8px 13px;
     border-radius: 20px;
-    font-size: 12px !important;
-    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
-/* FILTERS */
+/* 7. FILTER BUTTONS */
 
-.filter-section {
+.filter-buttons {
     display: flex;
-    flex-wrap: wrap;
     gap: 10px;
-    margin: 20px 0;
+    margin-bottom: 20px;
 }
 
-.filter-section .filter-btn {
-    background: white;
-    color: var(--muted);
+.filter-btn {
+    padding: 9px 17px;
     border: 1px solid var(--border);
-    border-radius: 25px;
-    padding: 9px 19px;
+    border-radius: 22px;
+    background: var(--card-bg);
+    color: var(--muted);
     font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s;
+    transition: all var(--transition);
 }
 
-.filter-section .filter-btn.active {
+.filter-btn:hover,
+.filter-btn.active {
     background: var(--teal);
-    color: white;
+    color: #FFFFFF;
     border-color: var(--teal);
 }
 
-.filter-section .filter-btn:hover {
-    border-color: var(--teal);
-    color: var(--teal-dark);
-}
+/* 8. ADD HABIT FORM */
 
-.filter-section .filter-btn.active:hover {
-    color: white;
-    background: var(--teal-dark);
-}
-
-/* ADD HABIT */
-
-#habitForm.add-habit-form {
+.habit-form {
     display: flex;
-    align-items: center;
     gap: 12px;
-    width: 100%;
-    background: white;
-    padding: 17px;
-    margin: 20px 0 25px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
+    margin-bottom: 8px;
 }
 
-#habitForm #habitInput {
+.input-group {
+    display: flex;
     flex: 1;
     min-width: 0;
-    padding: 13px 15px;
-    background: #F8FAFC;
-    border: 1px solid #CBD5E1;
-    border-radius: 8px;
-    font-size: 14px;
+    gap: 10px;
+}
+
+.input-group select,
+.input-group input {
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input-bg);
+    color: var(--text);
     outline: none;
 }
 
-#habitForm #habitInput:focus {
-    border-color: var(--teal);
-    box-shadow: 0 0 0 3px rgba(20,184,166,0.12);
+.input-group select {
+    width: 65px;
+    padding: 0 10px;
+    font-size: 20px;
 }
 
-#habitForm #habitEmoji {
-    height: 45px;
-    min-width: 65px;
-    padding: 7px;
-    background: #F8FAFC;
-    border: 1px solid #CBD5E1;
-    border-radius: 8px;
-    font-size: 19px;
-}
-
-#habitForm button.add-btn {
-    background: var(--teal);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    padding: 13px 22px;
+.input-group input {
+    width: 100%;
+    padding: 0 15px;
     font-size: 14px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: 0.25s;
 }
 
-#habitForm button.add-btn:hover {
+.input-group input::placeholder {
+    color: var(--muted);
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.13);
+}
+
+.add-btn {
+    padding: 0 23px;
+    border: none;
+    border-radius: 10px;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    transition: background var(--transition), transform var(--transition);
+}
+
+.add-btn:hover {
     background: var(--teal-dark);
     transform: translateY(-2px);
 }
 
 .form-message {
-    min-height: 24px;
-    font-size: 13px;
-    margin-bottom: 10px;
-}
-
-.form-message.success {
+    min-height: 20px;
+    margin-bottom: 15px;
     color: var(--teal-dark);
+    font-size: 12px;
 }
 
-.form-message.error {
-    color: #DC2626;
+/* 9. HABIT GRID */
+
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
 }
-
-/* HABIT GRID */
-
-#habitGrid.habit-grid {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 24px !important;
-    width: 100%;
-    margin-top: 20px;
-    align-items: stretch;
-}
-
-/* HABIT CARD */
 
 .habit-card {
-    background: white;
-    min-width: 0;
-    padding: 22px;
+    position: relative;
+    background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 15px;
+    padding: 20px;
     box-shadow: var(--shadow);
-    transition: 0.25s;
+    animation: habitFadeIn 0.45s ease both;
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition);
 }
 
 .habit-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(11,31,58,0.1);
+    border-color: var(--teal);
+}
+
+.habit-card.completed {
+    border-color: var(--teal);
+    background: var(--soft-bg);
 }
 
 .habit-top {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 15px;
+    justify-content: space-between;
+    margin-bottom: 16px;
 }
 
 .habit-icon {
-    width: 55px;
-    height: 55px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #CCFBF1;
+    width: 45px;
+    height: 45px;
     border-radius: 12px;
-    font-size: 28px;
+    background: var(--soft-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.delete-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 17px;
+    transition: background var(--transition), color var(--transition);
+}
+
+.delete-btn:hover {
+    background: #FEE2E2;
+    color: var(--danger);
 }
 
 .habit-card h3 {
     color: var(--navy);
-    font-size: 18px;
+    font-size: 15px;
     margin-bottom: 10px;
     overflow-wrap: anywhere;
 }
 
-/* STREAK */
+.habit-streak {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 16px;
+}
 
-.habit-card .streak {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+.habit-streak span {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--teal-dark);
+}
+
+.habit-streak span.changed {
+    animation: streakPop 0.45s ease;
+}
+
+.complete-btn {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--teal);
+    border-radius: 9px;
+    background: transparent;
     color: var(--teal-dark);
     font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 18px;
+    font-weight: 700;
+    transition: all var(--transition);
 }
 
-.streak-number {
-    color: var(--navy);
-}
-
-/* DELETE */
-
-.habit-card button.delete-btn {
-    padding: 7px 13px;
-    background: #FEF2F2;
-    color: #DC2626;
-    border: 1px solid #FECACA;
-    border-radius: 7px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.habit-card button.delete-btn:hover {
-    background: #DC2626;
-    color: white;
-}
-
-/* COMPLETE */
-
-.habit-card button.complete-btn {
-    display: block;
-    width: 100%;
-    padding: 12px;
+.complete-btn:hover {
     background: var(--teal);
-    color: white;
-    border: none;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.25s;
+    color: #FFFFFF;
 }
 
-.habit-card button.complete-btn:hover {
-    background: var(--teal-dark);
+.habit-card.completed .complete-btn {
+    background: var(--teal);
+    color: #FFFFFF;
 }
 
-.habit-card.completed {
-    border-color: rgba(20,184,166,0.5);
+.complete-btn.pop {
+    animation: buttonPop 0.25s ease;
 }
 
-.habit-card.completed button.complete-btn {
-    background: var(--navy);
-}
-
-/* EMPTY STATE */
+/* 10. EMPTY STATE */
 
 .empty-state {
     text-align: center;
-    padding: 40px 20px;
-    background: white;
+    padding: 45px 15px;
+    background: var(--card-bg);
     border: 1px dashed var(--border);
-    border-radius: 12px;
-}
-
-.empty-state[hidden] {
-    display: none !important;
+    border-radius: 15px;
 }
 
 .empty-icon {
     font-size: 40px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .empty-state h3 {
     color: var(--navy);
+    margin-bottom: 7px;
 }
 
 .empty-state p {
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* =====================================
-   WEEKLY CHART - IMPORTANT FIX
-===================================== */
+/* 11. WEEKLY CHART */
 
 .chart-section {
-    display: block !important;
-    width: 100%;
-    background: white;
-    padding: 25px;
-    margin: 40px 0;
+    background: var(--card-bg);
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 15px;
+    padding: 25px;
     box-shadow: var(--shadow);
-    overflow: hidden;
 }
 
-.chart-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 25px;
+.weekly-chart {
+    min-height: 210px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 15px;
+    align-items: end;
+    padding-top: 15px;
 }
 
-.chart-heading h2 {
-    color: var(--navy);
-    font-size: 22px;
-    margin-bottom: 5px;
-}
-
-.chart-heading p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.chart-icon {
-    font-size: 27px;
-}
-
-/* Force all seven chart days into one row */
-
-#weeklyChart.weekly-chart {
-    display: grid !important;
-    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-    grid-auto-flow: row !important;
-    align-items: end !important;
-    justify-items: stretch !important;
-    gap: 12px !important;
-    width: 100% !important;
-    min-height: 205px;
-    padding: 15px 5px 5px;
-}
-
-/* Each day is a vertical chart column */
-
-#weeklyChart .chart-day {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    gap: 8px !important;
-    width: 100% !important;
+.chart-day {
     min-width: 0;
-    height: 190px !important;
+    height: 185px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 9px;
 }
 
-/* Percentage label */
-
-#weeklyChart .chart-percentage {
-    display: block !important;
-    color: var(--navy);
-    font-size: 12px;
-    font-weight: 700;
-    text-align: center;
-}
-
-/* Background of bar */
-
-#weeklyChart .chart-bar-area {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-end !important;
-    width: 100% !important;
-    max-width: 48px;
-    height: 125px !important;
-    flex-shrink: 0;
-    background: #F1F5F9;
-    border-radius: 8px 8px 0 0;
+.chart-track {
+    width: min(38px, 75%);
+    height: 145px;
+    border-radius: 8px;
+    background: var(--chart-track);
+    display: flex;
+    align-items: flex-end;
     overflow: hidden;
 }
 
-/* Progress bar */
-
-#weeklyChart .chart-bar {
-    display: block !important;
-    width: 100% !important;
+.chart-bar {
+    width: 100%;
     min-height: 0;
-    flex-shrink: 0;
+    height: 0;
+    border-radius: 8px;
     background: var(--teal);
-    border-radius: 8px 8px 0 0;
-    transition: height 0.4s ease;
+    transform-origin: bottom;
+    animation: chartGrow 0.8s ease forwards;
 }
 
-/* Today's progress */
-
-#weeklyChart .chart-bar.today {
-    background: var(--navy);
+.chart-day.today .chart-bar {
+    background: var(--teal-dark);
 }
 
-/* Day label */
-
-#weeklyChart .chart-day-name {
-    display: block !important;
+.chart-percent {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
-    text-align: center;
-    white-space: nowrap;
 }
 
-/* FOOTER */
+.chart-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.chart-day.today .chart-label {
+    color: var(--teal-dark);
+}
+
+/* 12. FOOTER */
 
 .footer {
-    background: var(--navy);
-    color: white;
+    padding: 25px 0 35px;
+    border-top: 1px solid var(--border);
     text-align: center;
-    padding: 20px;
-    font-size: 13px;
 }
 
-.footer a {
-    color: var(--teal);
-    text-decoration: none;
+.footer p {
+    color: var(--navy);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 7px;
 }
 
-/* =====================================
-   TABLET
-===================================== */
+.footer span {
+    color: var(--muted);
+    font-size: 12px;
+}
 
-@media screen and (max-width: 900px) {
+/* 13. DARK MODE */
 
-    .container {
-        width: 92%;
+body[data-theme="dark"] {
+    color-scheme: dark;
+
+    --navy: #F1F5F9;
+    --bg: #0B1220;
+    --white: #14213A;
+    --card-bg: #14213A;
+    --input-bg: #101C30;
+    --text: #CBD5E1;
+    --muted: #94A3B8;
+    --border: #26364F;
+    --soft-bg: #1D304A;
+    --success-bg: #123B35;
+    --success-text: #A7F3D0;
+    --chart-track: #26364F;
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+body[data-theme="dark"] .quote-card {
+    background: linear-gradient(110deg, #16324A, #123B3A);
+}
+
+body[data-theme="dark"] #quoteText {
+    color: #CCFBF1;
+}
+
+body[data-theme="dark"] #quoteAuthor {
+    color: #5EEAD4;
+}
+
+body[data-theme="dark"] .delete-btn:hover {
+    background: #492B38;
+    color: #FCA5A5;
+}
+
+body[data-theme="dark"] .habit-card.completed {
+    background: #172F3D;
+}
+
+/* 14. ANIMATIONS */
+
+@keyframes habitFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes buttonPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.94);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes chartGrow {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+@keyframes streakPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.3);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 15. ACCESSIBILITY */
+
+:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* 16. RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .habit-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    #habitGrid.habit-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 18px !important;
-    }
-
-    .stats {
-        gap: 13px;
+    .stats-section {
+        gap: 12px;
     }
 
     .stat-card {
-        padding: 17px;
+        padding: 18px;
     }
 }
 
-/* =====================================
-   MOBILE
-===================================== */
-
-@media screen and (max-width: 600px) {
+@media (max-width: 600px) {
+    .app-container {
+        width: 92%;
+    }
 
     .header {
-        padding: 15px 5%;
+        padding: 20px 0;
     }
 
-    .logo h1 {
-        font-size: 21px;
-    }
-
-    .date {
-        font-size: 9px;
-        text-align: right;
-    }
-
-    .container {
-        width: 92%;
-        margin: 23px auto;
-    }
-
-    /* Summary cards */
-
-    .stats {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 9px;
-    }
-
-    .stat-card {
-        padding: 13px 8px;
-    }
-
-    .stat-icon {
-        font-size: 21px;
-    }
-
-    .stat-card p {
-        font-size: 10px;
-    }
-
-    .stat-card h2 {
-        font-size: 16px;
-    }
-
-    /* Motivation */
-
-    .quote-card {
-        padding: 15px;
-    }
-
-    .quote-card p {
-        font-size: 12px;
-    }
-
-    /* Heading */
-
-    .section-header h2 {
+    .logo {
         font-size: 23px;
     }
 
-    /* Filters */
-
-    .filter-section {
-        gap: 7px;
+    .header-right {
+        gap: 10px;
     }
 
-    .filter-section .filter-btn {
-        padding: 8px 12px;
+    .date {
         font-size: 11px;
     }
 
-    /* Input form */
-
-    #habitForm.add-habit-form {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 9px;
-        padding: 12px;
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
     }
 
-    #habitForm #habitInput {
-        flex: 1 1 100%;
-        min-height: 44px;
-    }
-
-    #habitForm #habitEmoji {
-        flex: 0 0 60px;
-    }
-
-    #habitForm button.add-btn {
-        flex: 1;
-        padding: 11px;
-        font-size: 12px;
-    }
-
-    /* Two cards per row */
-
-    #habitGrid.habit-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px !important;
-    }
-
-    .habit-card {
-        padding: 12px;
-    }
-
-    .habit-icon {
-        width: 43px;
-        height: 43px;
-        font-size: 22px;
-    }
-
-    .habit-card h3 {
-        font-size: 14px;
-    }
-
-    .habit-card .streak {
-        font-size: 10px;
-        gap: 3px;
-    }
-
-    .habit-card button.delete-btn {
-        padding: 5px 8px;
-        font-size: 9px;
-    }
-
-    .habit-card button.complete-btn {
-        padding: 10px 4px;
-        font-size: 10px;
-    }
-
-    /* Weekly chart */
-
-    .chart-section {
-        padding: 17px 9px;
-        margin: 30px 0;
-    }
-
-    .chart-heading h2 {
-        font-size: 19px;
-    }
-
-    .chart-heading p {
-        font-size: 10px;
-    }
-
-    #weeklyChart.weekly-chart {
-        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-        gap: 3px !important;
-        min-height: 175px;
-        padding: 10px 0;
-    }
-
-    #weeklyChart .chart-day {
-        height: 165px !important;
-        gap: 7px !important;
-    }
-
-    #weeklyChart .chart-bar-area {
-        height: 105px !important;
-        max-width: 30px;
-    }
-
-    #weeklyChart .chart-percentage {
-        font-size: 9px;
-    }
-
-    #weeklyChart .chart-day-name {
-        font-size: 9px;
-    }
-
-    /* Footer */
-
-    .footer {
-        padding: 17px 8px;
-        font-size: 10px;
-    }
-}
-
-/* SMALL PHONES */
-
-@media screen and (max-width: 360px) {
-
-    .stats {
-        gap: 5px;
+    .stats-section {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
     .stat-card {
-        padding: 10px 5px;
+        padding: 15px;
     }
 
-    .stat-card h2 {
-        font-size: 14px;
+    .stat-icon {
+        width: 42px;
+        height: 42px;
     }
 
-    #habitGrid.habit-grid {
-        gap: 9px !important;
+    .quote-card {
+        padding: 17px;
     }
 
-    .habit-card {
-        padding: 9px;
+    .section-heading h2 {
+        font-size: 19px;
     }
 
-    #weeklyChart.weekly-chart {
-        gap: 2px !important;
+    .habit-form {
+        flex-direction: column;
     }
 
-    #weeklyChart .chart-day-name {
-        font-size: 8px;
+    .input-group {
+        width: 100%;
+    }
+
+    .add-btn {
+        min-height: 46px;
+    }
+
+    .habit-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-section {
+        padding: 18px 12px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+
+    .chart-day {
+        height: 170px;
+    }
+
+    .chart-track {
+        height: 125px;
+        width: 65%;
+    }
+
+    .chart-label,
+    .chart-percent {
+        font-size: 10px;
     }
 }
 
-/* ACCESSIBILITY */
+@media (max-width: 360px) {
+    .logo {
+        font-size: 20px;
+    }
+
+    .date {
+        font-size: 10px;
+    }
+
+    .header-right {
+        gap: 7px;
+    }
+
+    .filter-buttons {
+        gap: 6px;
+    }
+
+    .filter-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .chart-label,
+    .chart-percent {
+        font-size: 9px;
+    }
+}
+
+/* 17. REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
-        transition: none !important;
         scroll-behavior: auto !important;
-    }
-}
-
-/* =====================================
-   WEEK 3 - WEEKLY CHART FINAL FIX
-===================================== */
-
-.chart-section {
-    display: block !important;
-    width: 100%;
-    min-width: 0;
-}
-
-#weeklyChart {
-    display: grid !important;
-    grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
-    grid-auto-flow: column !important;
-    align-items: end !important;
-    width: 100% !important;
-    min-height: 210px !important;
-    gap: 10px !important;
-    padding: 15px 5px 5px !important;
-}
-
-#weeklyChart .chart-day {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: flex-end !important;
-    width: 100% !important;
-    height: 190px !important;
-    min-width: 0 !important;
-    gap: 7px !important;
-}
-
-#weeklyChart .chart-percentage {
-    display: block !important;
-    font-size: 11px;
-    font-weight: 700;
-    color: #0B1F3A;
-}
-
-#weeklyChart .chart-bar-area {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-end !important;
-    align-items: stretch !important;
-    width: 100% !important;
-    max-width: 45px;
-    height: 125px !important;
-    flex-shrink: 0;
-    overflow: hidden;
-    background: #F1F5F9;
-    border-radius: 7px 7px 0 0;
-}
-
-#weeklyChart .chart-bar {
-    display: block !important;
-    width: 100% !important;
-    min-height: 3px;
-    flex-shrink: 0;
-    background: #14B8A6;
-    border-radius: 7px 7px 0 0;
-    transition: height 0.4s ease;
-}
-
-#weeklyChart .chart-bar.today {
-    background: #0B1F3A;
-}
-
-#weeklyChart .chart-day-name {
-    display: block !important;
-    font-size: 11px;
-    font-weight: 600;
-    color: #64748B;
-    white-space: nowrap;
-}
-
-@media(max-width: 600px) {
-    #weeklyChart {
-        gap: 4px !important;
-        min-height: 180px !important;
-    }
-
-    #weeklyChart .chart-day {
-        height: 165px !important;
-    }
-
-    #weeklyChart .chart-bar-area {
-        height: 105px !important;
-        max-width: 30px;
-    }
-
-    #weeklyChart .chart-percentage,
-    #weeklyChart .chart-day-name {
-        font-size: 9px;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
